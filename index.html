@@ -1796,7 +1796,7 @@
         <div class="controls-col">
           <input type="text" id="litSearch" placeholder="Szukaj święta lub daty..." oninput="renderLitCalendar()">
           <div style="font-size:0.76rem;font-weight:700;color:var(--muted);margin-top:2px">Wybierz rok (2025–2030):</div>
-          <div class="cat-bar" id="litYearBar" role="group" aria-label="Wybór roku kalendarza liturgicznego"></div>
+          <div class="cat-bar" id="litYearBar" role="group" aria-label="Wybór roku kalendarza liturgicznego"><button type="button" class="cat-btn" id="litHomeIconBtn" title="Widok startowy / wyczyść wybór" aria-label="Widok startowy kalendarza" onclick="litResetToHome();">🏠</button></div>
           <div id="litMonthWrap" class="hidden">
             <div style="font-size:0.76rem;font-weight:700;color:var(--muted);margin-top:2px">Wybierz miesiąc:</div>
             <div class="cat-bar" id="litMonthBar" role="group" aria-label="Wybór miesiąca kalendarza liturgicznego"></div>
@@ -1805,9 +1805,7 @@
             <div style="font-size:0.76rem;font-weight:700;color:var(--muted);margin-top:2px">Wybierz dzień:</div>
             <div class="cat-bar" id="litDayBar" role="group" aria-label="Wybór dnia kalendarza liturgicznego"></div>
           </div>
-          <div style="display:flex;gap:8px;margin-top:4px">
-            <button type="button" class="btn btn-outline" id="litResetBtn" style="min-height:38px;padding:6px 12px;font-size:0.82rem;width:auto" onclick="litResetToHome()">↩ Widok startowy / wyczyść wybór</button>
-          </div>
+
         </div>
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px" id="litCount"></div>
         <div id="litList"></div>
@@ -4141,9 +4139,79 @@ function mdCalcStreak(h) {
   return streak;
 }
 
-function mdSendNotif(title, body) {
+function mdFindPrayerForHabit(habit) {
+  if (!habit || !habit.name || typeof PRAYERS === 'undefined' || !Array.isArray(PRAYERS)) return null;
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const hName = norm(habit.name);
+  // Exact / substring match against PRAYERS titles
+  for (let i = 0; i < PRAYERS.length; i++) {
+    const pTitle = norm(PRAYERS[i].t);
+    if (pTitle === hName || pTitle.includes(hName) || hName.includes(pTitle)) {
+      return { index: i, title: PRAYERS[i].t };
+    }
+  }
+  // Common Polish prayer keyword aliases
+  const aliases = [
+    { keys: ['ojcze nasz', 'modlitwa panska'], match: 'ojcze nasz' },
+    { keys: ['zdrowas', 'pozdrowienie anielskie'], match: 'zdrowas maryjo' },
+    { keys: ['aniol panski'], match: 'aniol panski' },
+    { keys: ['aniol stroz', 'aniola stroza'], match: 'aniola stroza' },
+    { keys: ['wierze w boga', 'sklad apostolski'], match: 'wierze w boga' },
+    { keys: ['credo'], match: 'credo' },
+    { keys: ['michal archaniol', 'michala archaniola'], match: 'michala archaniola' },
+    { keys: ['pod twoja obrone'], match: 'pod twoja obrone' },
+    { keys: ['spowiedz powszechna'], match: 'spowiedz powszechna' },
+    { keys: ['chwala ojcu', 'wieczny odpoczynek'], match: 'chwala ojcu' },
+    { keys: ['droga krzyzowa'], match: 'drogi krzyzowej' },
+    { keys: ['akty wiary', 'akt zalu', 'akt milosci', 'akt nadziei'], match: 'akty wiary' },
+    { keys: ['dekalog', '10 przykazan'], match: 'dekalog' },
+    { keys: ['blogoslawienstw'], match: 'blogoslawienstw' }
+  ];
+  for (const al of aliases) {
+    if (al.keys.some(k => hName.includes(k))) {
+      const idx = PRAYERS.findIndex(p => norm(p.t).includes(al.match));
+      if (idx >= 0) return { index: idx, title: PRAYERS[idx].t };
+    }
+  }
+  return null;
+}
+
+function mdOpenPrayerByIndex(idx) {
+  showTab('prayers');
+  const body = document.getElementById('prayersRefBody');
+  const ar = document.getElementById('prayersRefArrow');
+  if (body && body.classList.contains('hidden')) {
+    body.classList.remove('hidden');
+    if (ar) ar.textContent = '▲';
+  }
+  setTimeout(() => {
+    const cards = document.querySelectorAll('#prayersGrid .prayer-card');
+    if (cards && cards[idx]) {
+      cards[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const prevShadow = cards[idx].style.boxShadow;
+      const prevBorder = cards[idx].style.borderColor;
+      cards[idx].style.borderColor = 'var(--primary)';
+      cards[idx].style.boxShadow = '0 0 0 3px rgba(139, 30, 45, 0.25)';
+      setTimeout(() => {
+        cards[idx].style.borderColor = prevBorder;
+        cards[idx].style.boxShadow = prevShadow;
+      }, 2800);
+    }
+  }, 120);
+}
+
+function mdSendNotif(title, body, onClickFn) {
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification(title, { body }); } catch (e) {}
+    try {
+      const n = new Notification(title, { body });
+      if (typeof onClickFn === 'function') {
+        n.onclick = () => {
+          try { window.focus(); } catch (e) {}
+          onClickFn();
+          n.close();
+        };
+      }
+    } catch (e) {}
   }
 }
 
@@ -4247,7 +4315,7 @@ function mdSetFilter(f) {
   mdRenderList();
 }
 
-function mdToast(msg, undoFn) {
+function mdToast(msg, undoFn, actionLabel) {
   let el = document.getElementById('mdToastEl');
   if (!el) {
     el = document.createElement('div');
@@ -4255,7 +4323,8 @@ function mdToast(msg, undoFn) {
     el.className = 'md-toast hidden';
     document.body.appendChild(el);
   }
-  el.innerHTML = `<span>${msg}</span>` + (undoFn ? '<button type="button" id="mdToastUndo">Cofnij</button>' : '');
+  const btnTxt = actionLabel || 'Cofnij';
+  el.innerHTML = `<span>${msg}</span>` + (undoFn ? `<button type="button" id="mdToastUndo">${btnTxt}</button>` : '');
   el.classList.remove('hidden');
   if (undoFn) {
     document.getElementById('mdToastUndo').onclick = () => {
@@ -4264,7 +4333,7 @@ function mdToast(msg, undoFn) {
     };
   }
   clearTimeout(mdToastTimer);
-  mdToastTimer = setTimeout(() => el.classList.add('hidden'), 3600);
+  mdToastTimer = setTimeout(() => el.classList.add('hidden'), actionLabel ? 6500 : 3600);
 }
 
 function mdToggleHabit(id) {
@@ -4750,7 +4819,16 @@ setInterval(() => {
       if (!sessionStorage.getItem(firedKey)) {
         sessionStorage.setItem(firedKey, '1');
         const pName = mdProfileDisplayName(mdProfileKeyOf(h));
-        mdSendNotif('😈 Diabełek zaciera ręce...', `${pName}: nawyk „${h.name}” jeszcze nieodhaczony. Nie daj mu wygrać!`);
+        const prayerMatch = mdFindPrayerForHabit(h);
+        const notifBody = `${pName}: nawyk „${h.name}” jeszcze nieodhaczony. Nie daj mu wygrać!`;
+        if (prayerMatch) {
+          const openFn = () => mdOpenPrayerByIndex(prayerMatch.index);
+          mdSendNotif('😈 Diabełek zaciera ręce...', notifBody + ` (Kliknij, aby otworzyć: ${prayerMatch.title})`, openFn);
+          mdToast(`😈 ${pName}: „${h.name}”`, openFn, 'Otwórz modlitwę →');
+        } else {
+          mdSendNotif('😈 Diabełek zaciera ręce...', notifBody);
+          mdToast(`😈 ${pName}: „${h.name}” — jeszcze nieodhaczone`);
+        }
       }
     }
   });
@@ -4780,7 +4858,7 @@ mdUpdateTile();
 
 // === MENU ⋮, USTAWIENIA APLIKACJI I POBIERANIE PLIKU HTML ===
 const APP_META = {
-  version: 'v5.5',
+  version: 'v5.6-v2.4',
   updatedAt: '2026-12-20',
   changelog: []
 };
@@ -4940,10 +5018,13 @@ function litIsMajorFeast(ev) {
 function litBuildYearButtons() {
   const bar = document.getElementById('litYearBar');
   if (!bar) return;
-  bar.innerHTML = LIT_YEARS.map(y => {
+  const homeActive = !litSelectedYear && !litSelectedMonth && !litSelectedDay && !(document.getElementById('litSearch')?.value || '').trim();
+  const homeBtn = `<button type="button" class="cat-btn${homeActive ? ' is-active' : ''}" id="litHomeIconBtn" title="Widok startowy / wyczyść wybór" aria-label="Widok startowy kalendarza" aria-pressed="${homeActive}" onclick="litResetToHome();">🏠</button>`;
+  const yearBtns = LIT_YEARS.map(y => {
     const active = litSelectedYear === y;
     return `<button type="button" class="cat-btn${active ? ' is-active' : ''}" onclick="litSelectYear('${y}')" aria-pressed="${active}">${y}</button>`;
   }).join('');
+  bar.innerHTML = homeBtn + yearBtns;
 }
 
 function litBuildMonthButtons() {
@@ -5040,6 +5121,11 @@ function litResetToHome() {
   litBuildMonthButtons();
   litBuildDayButtons();
   renderLitCalendar();
+  const hBtn = document.getElementById('litHomeIconBtn');
+  if (hBtn) {
+    hBtn.classList.add('is-active');
+    hBtn.setAttribute('aria-pressed', 'true');
+  }
 }
 
 function litGetTodayStr() {
