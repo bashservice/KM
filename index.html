@@ -62,16 +62,7 @@
     position: relative;
     overflow: hidden;
   }
-  header::after {
-    content: "✝";
-    position: absolute;
-    right: 14px;
-    bottom: -18px;
-    font-size: 92px;
-    opacity: 0.09;
-    font-family: Georgia, serif;
-    pointer-events: none;
-  }
+
   header h1 {
     margin: 0;
     font-size: 1.38rem;
@@ -624,6 +615,65 @@
   .summary-item .pts { font-weight: 800; color: var(--danger); }
 
 
+  /* === MOJA DROGA: PROFILOWANIE (Moje / Rodzina) === */
+  .md-prof-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .md-prof-tab {
+    min-height: 40px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .md-prof-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .md-child-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    background: #fffcf7;
+    margin-bottom: 10px;
+  }
+  .md-child-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .md-child-name {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+  .md-child-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .md-child-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .md-summary-box {
+    background: #f5efe4;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+
   /* === MOJA DROGA (Nawyki) === */
   .md-tile {
     text-align: left;
@@ -851,14 +901,183 @@
   .md-cal-cell.skip { background: var(--gold-light); color: #6b4e0d; }
   .md-cal-cell.today { outline: 2px solid var(--primary); }
 
+
+  /* Menu ⋮ w prawym górnym rogu nagłówka */
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .menu-dots-btn {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .menu-dots-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.25); }
+  .header-dropdown {
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    right: 14px;
+    min-width: 210px;
+    background: var(--card);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(36, 28, 24, 0.22);
+    z-index: 400;
+    overflow: hidden;
+  }
+  .header-dropdown button {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 13px 16px;
+    text-align: left;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-dropdown button:hover { background: var(--bg); }
+
+  /* Modal / okno Ustawienia aplikacji */
+  .app-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(36, 28, 24, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .app-modal {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+    padding: 18px;
+  }
+  .app-modal-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .app-modal-hdr h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    color: var(--primary);
+  }
+  .about-accordion {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    background: #fffcf7;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .about-accordion-btn {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--primary);
+    cursor: pointer;
+    text-align: left;
+  }
+  .about-accordion-body {
+    padding: 0 14px 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.88rem;
+  }
+  .about-meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(230, 218, 198, 0.6);
+  }
+  .changelog-list {
+    margin: 8px 0 0 18px;
+    padding: 0;
+  }
+  .changelog-list li { margin-bottom: 5px; }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <h1>✝ Katechizm</h1>
-    <p>Kompendium codzienności • Sakramenty, KKK, Modlitwy, Spowiedź dorosłych</p>
+    <div class="header-row">
+      <div>
+        <h1>✝ Katechizm</h1>
+        <p>Kompendium codzienności • Sakramenty, KKK, Modlitwy, Spowiedź dorosłych</p>
+      </div>
+      <button type="button" class="menu-dots-btn" id="btnHeaderMenu" aria-label="Ustawienia aplikacji" onclick="openAppSettings()">⋮</button>
+    </div>
   </header>
+
+  <div class="app-modal-backdrop hidden" id="appSettingsModal" role="dialog" aria-modal="true" aria-labelledby="appSettingsTitle" onclick="handleBackdropClick(event)">
+    <div class="app-modal" onclick="event.stopPropagation()">
+      <div class="app-modal-hdr">
+        <h2 id="appSettingsTitle">⚙ Ustawienia aplikacji</h2>
+        <button type="button" class="md-icon-btn" onclick="closeAppSettings()" aria-label="Zamknij">✕</button>
+      </div>
+
+      <div class="about-accordion">
+        <button type="button" class="about-accordion-btn" id="btnAboutToggle" aria-expanded="true" onclick="toggleAboutSection()">
+          <span>ℹ O programie</span>
+          <span id="aboutArrow">▲</span>
+        </button>
+        <div class="about-accordion-body" id="aboutSectionBody">
+          <div class="about-meta-row">
+            <span style="color:var(--muted)">Wersja</span>
+            <strong id="appVersionVal">v3.3.3</strong>
+          </div>
+          <div class="about-meta-row">
+            <span style="color:var(--muted)">Data aktualizacji</span>
+            <strong id="appUpdatedVal">2026-12-20</strong>
+          </div>
+          <div style="margin-top:10px">
+            <strong style="color:var(--primary)">Lista zmian (changelog):</strong>
+            <ul class="changelog-list" id="appChangelogList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" onclick="downloadCurrentHtmlFile()">⬇ Pobierz plik HTML</button>
+      <div id="downloadStatusMsg" style="margin-top:8px;font-size:0.8rem;color:var(--muted);text-align:center"></div>
+    </div>
+  </div>
 
   <div id="bierzmowanieStatsWrap" class="hidden">
   <div class="stats-bar">
@@ -1315,16 +1534,27 @@
       <h2 style="margin:0 0 2px;font-size:1.18rem;color:var(--primary)">🧭 Moja droga</h2>
       <p style="margin:0 0 10px;font-size:0.82rem;color:var(--muted)" id="mdDayLabel"></p>
 
-      <div class="md-toolbar">
-        <button class="md-pill active" id="mdTabTodo" onclick="mdSetFilter('todo')">Do zrobienia (<span id="mdCntTodo">0</span>)</button>
-        <button class="md-pill" id="mdTabDone" onclick="mdSetFilter('done')">Wykonane (<span id="mdCntDone">0</span>)</button>
-        <button class="md-pill" id="mdTabAll" onclick="mdSetFilter('all')">Wszystkie</button>
-        <button class="md-pill" id="mdTabArch" onclick="mdSetFilter('arch')">Archiwum (<span id="mdCntArch">0</span>)</button>
+      <div class="md-prof-tabs" role="tablist" aria-label="Zakładki Mojej drogi">
+        <button type="button" class="md-prof-tab active" id="mdProfSelf" onclick="mdSetProfileTab('self')">🙋 Moje</button>
+        <button type="button" class="md-prof-tab" id="mdProfFamily" onclick="mdSetProfileTab('family')">👨‍👩‍👧‍👦 Rodzina</button>
       </div>
 
-      <div id="mdHabitList"></div>
+      <div id="mdSelfWrap">
+        <div class="md-toolbar">
+          <button class="md-pill active" id="mdTabTodo" onclick="mdSetFilter('todo')">Do zrobienia (<span id="mdCntTodo">0</span>)</button>
+          <button class="md-pill" id="mdTabDone" onclick="mdSetFilter('done')">Wykonane (<span id="mdCntDone">0</span>)</button>
+          <button class="md-pill" id="mdTabAll" onclick="mdSetFilter('all')">Wszystkie</button>
+          <button class="md-pill" id="mdTabArch" onclick="mdSetFilter('arch')">Archiwum (<span id="mdCntArch">0</span>)</button>
+        </div>
 
-      <div id="mdEmptyMsg" class="pos-box hidden" style="text-align:center"></div>
+        <div id="mdHabitList"></div>
+
+        <div id="mdEmptyMsg" class="pos-box hidden" style="text-align:center"></div>
+      </div>
+
+      <div id="mdFamilyWrap" class="hidden">
+        <div id="mdFamilyList"></div>
+      </div>
     </div>
 
     <!-- MOJA DROGA: DODAJ / EDYTUJ NAWYK -->
@@ -1345,6 +1575,20 @@
           <button type="button" class="md-pill" onclick="mdApplyTemplate('post_sroda')">Post (środy)</button>
           <button type="button" class="md-pill" onclick="mdApplyTemplate('nabozenstwo')">Nabożeństwo / Wspólnota</button>
         </div>
+      </div>
+
+      <div class="md-form-row">
+        <label>Dla kogo jest ten nawyk?</label>
+        <div class="nav-pair" style="margin-top:0">
+          <button type="button" class="btn btn-primary" id="mdWhoSelf" style="min-height:38px;font-size:0.84rem" onclick="mdSetFormWho('self')">🙋 Ja</button>
+          <button type="button" class="btn btn-outline" id="mdWhoChild" style="min-height:38px;font-size:0.84rem" onclick="mdSetFormWho('child')">🧒 Dziecko</button>
+        </div>
+      </div>
+
+      <div class="md-form-row hidden" id="mdChildNameRow">
+        <label for="mdFChildName">Imię dziecka</label>
+        <input type="text" id="mdFChildName" list="mdChildNamesList" placeholder="np. Ania, Tomek">
+        <datalist id="mdChildNamesList"></datalist>
       </div>
 
       <div class="md-form-row">
@@ -1424,6 +1668,25 @@
       <div id="mdFreqExtraNum" class="md-form-row hidden">
         <label for="mdFFreqVal" id="mdFFreqValLbl">Wartość</label>
         <input type="number" id="mdFFreqVal" value="3" min="1" max="30" style="width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:12px;font-size:0.95rem">
+      </div>
+
+      <div class="md-form-row">
+        <label for="mdFStreakNotify">😇 Powiadomienie o serii (dni z rzędu, opcjonalne)</label>
+        <input type="number" id="mdFStreakNotify" min="0" max="365" placeholder="np. 3 (zostaw puste lub 0, aby wyłączyć)" style="width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:12px;font-size:0.95rem">
+      </div>
+
+      <div class="md-summary-box md-form-row">
+        <label style="color:var(--primary);margin-bottom:6px">Podsumowanie dnia dla tego profilu</label>
+        <div class="md-form-grid">
+          <div>
+            <label for="mdFSumTime">Godzina podsumowania</label>
+            <input type="time" id="mdFSumTime" style="width:100%;min-height:40px;padding:8px 10px;border:1.5px solid var(--border);border-radius:10px;font-size:0.9rem;background:#fff">
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:18px">
+            <input type="checkbox" id="mdFSumLast" style="width:18px;height:18px">
+            <label for="mdFSumLast" style="margin:0;font-size:0.78rem;color:var(--text);cursor:pointer">Po ostatnim nawyku</label>
+          </div>
+        </div>
       </div>
 
       <div class="md-form-row">
@@ -3701,16 +3964,16 @@ function pNext() {
 renderPrayerTrainer();
 
 
-// === MOJA DROGA (Nawyki) ===
+// === MOJA DROGA (Nawyki + Profilowanie: Moje / Rodzina + Aniołek / Diabełek) ===
 const MD_KEY = 'katechizm_moja_droga_v1';
 const MD_DEFAULT_HABITS = [
-  { id:'h_poranna', name:'Modlitwa poranna', color:'#3b82f6', question:'Czy odmówiłem modlitwę poranną?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'07:30', notes:'', archived:false, log:{} },
-  { id:'h_aniol', name:'Anioł Pański', color:'#0ea5e9', question:'Czy odmówiłem Anioł Pański?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'12:00', notes:'', archived:false, log:{} },
-  { id:'h_pismo', name:'Czytanie Pisma Św.', color:'#0284c7', question:'Ile rozdziałów lub minut czytałeś dzisiaj?', type:'measurable', unit:'min', target:10, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'19:00', notes:'', archived:false, log:{} },
-  { id:'h_wieczorna', name:'Modlitwa wieczorna', color:'#2563eb', question:'Czy odmówiłem modlitwę wieczorną?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'21:30', notes:'', archived:false, log:{} },
-  { id:'h_post_pt', name:'Post — piątek', color:'#0f766e', question:'Czy zachowałem post w piątek?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'weekdays', freqVal:1, weekdays:[5], reminder:'08:00', notes:'Wstrzemięźliwość od mięsa', archived:false, log:{} },
-  { id:'h_post_sr', name:'Post — środa', color:'#0f766e', question:'Czy zachowałem post w środę?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'weekdays', freqVal:1, weekdays:[3], reminder:'08:00', notes:'', archived:false, log:{} },
-  { id:'h_dziekcz', name:'Dziękczynienie', color:'#38bdf8', question:'Czy podziękowałem dziś Bogu?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'', notes:'', archived:false, log:{} }
+  { id:'h_poranna', profile:'self', childName:'', name:'Modlitwa poranna', color:'#3b82f6', question:'Czy odmówiłem modlitwę poranną?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'07:30', streakNotifyAfter:0, notes:'', archived:false, log:{} },
+  { id:'h_aniol', profile:'self', childName:'', name:'Anioł Pański', color:'#0ea5e9', question:'Czy odmówiłem Anioł Pański?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'12:00', streakNotifyAfter:0, notes:'', archived:false, log:{} },
+  { id:'h_pismo', profile:'self', childName:'', name:'Czytanie Pisma Św.', color:'#0284c7', question:'Ile rozdziałów lub minut czytałeś dzisiaj?', type:'measurable', unit:'min', target:10, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'19:00', streakNotifyAfter:0, notes:'', archived:false, log:{} },
+  { id:'h_wieczorna', profile:'self', childName:'', name:'Modlitwa wieczorna', color:'#2563eb', question:'Czy odmówiłem modlitwę wieczorną?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'21:30', streakNotifyAfter:0, notes:'', archived:false, log:{} },
+  { id:'h_post_pt', profile:'self', childName:'', name:'Post — piątek', color:'#0f766e', question:'Czy zachowałem post w piątek?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'weekdays', freqVal:1, weekdays:[5], reminder:'08:00', streakNotifyAfter:0, notes:'Wstrzemięźliwość od mięsa', archived:false, log:{} },
+  { id:'h_post_sr', profile:'self', childName:'', name:'Post — środa', color:'#0f766e', question:'Czy zachowałem post w środę?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'weekdays', freqVal:1, weekdays:[3], reminder:'08:00', streakNotifyAfter:0, notes:'', archived:false, log:{} },
+  { id:'h_dziekcz', profile:'self', childName:'', name:'Dziękczynienie', color:'#38bdf8', question:'Czy podziękowałem dziś Bogu?', type:'boolean', unit:'', target:1, goalType:'at_least', freq:'daily', freqVal:1, weekdays:[1,2,3,4,5,6,0], reminder:'', streakNotifyAfter:0, notes:'', archived:false, log:{} }
 ];
 
 const MD_TEMPLATES = {
@@ -3725,19 +3988,60 @@ const MD_TEMPLATES = {
 let mdState = (function() {
   try {
     const raw = localStorage.getItem(MD_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      parsed.settings = parsed.settings || { autoHide: true, allowSkip: true, rolloverHour: 3 };
+      parsed.profileSummaries = parsed.profileSummaries || {};
+      parsed.habits = (parsed.habits || []).map(h => Object.assign({ profile: 'self', childName: '', streakNotifyAfter: 0 }, h));
+      return parsed;
+    }
   } catch (e) {}
   return {
     settings: { autoHide: true, allowSkip: true, rolloverHour: 3 },
+    profileSummaries: { self: { time: '', onLast: false } },
     habits: JSON.parse(JSON.stringify(MD_DEFAULT_HABITS))
   };
 })();
 
 let mdFilter = 'todo';
+let mdProfileTab = 'self'; // 'self' | 'family'
+let mdExpandedChild = null;
 let mdEditingId = null;
 let mdStatsId = null;
 let mdFormType = 'boolean';
+let mdFormWho = 'self';
 let mdToastTimer = null;
+
+function mdProfileKeyOf(h) {
+  if (h && h.profile === 'child' && (h.childName || '').trim()) {
+    return 'child:' + h.childName.trim().toLowerCase();
+  }
+  return 'self';
+}
+
+function mdProfileDisplayName(profileKey) {
+  if (profileKey === 'self') return 'Ja';
+  const match = mdState.habits.find(h => mdProfileKeyOf(h) === profileKey);
+  if (match && match.childName) return match.childName.trim();
+  return profileKey.replace(/^child:/, '');
+}
+
+function mdGetProfileSummary(profileKey) {
+  mdState.profileSummaries = mdState.profileSummaries || {};
+  return mdState.profileSummaries[profileKey] || { time: '', onLast: false };
+}
+
+function mdGetChildNames() {
+  const map = {};
+  mdState.habits.forEach(h => {
+    if (h.profile === 'child' && (h.childName || '').trim()) {
+      const clean = h.childName.trim();
+      const k = clean.toLowerCase();
+      if (!map[k]) map[k] = clean;
+    }
+  });
+  return Object.values(map).sort((a, b) => a.localeCompare(b, 'pl'));
+}
 
 function mdSave() {
   localStorage.setItem(MD_KEY, JSON.stringify(mdState));
@@ -3787,6 +4091,59 @@ function mdIsSkippedOn(habit, key) {
   return habit.log?.[key] === 'skip';
 }
 
+function mdCalcStreak(h) {
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const k = mdTodayKey(-i);
+    const isDue = h.freq !== 'weekdays' || (h.weekdays || []).includes(mdDayOfWeekFromKey(k));
+    if (!isDue) continue;
+    if (mdIsCompletedOn(h, k)) streak++;
+    else if (mdIsSkippedOn(h, k)) continue;
+    else if (i === 0) continue;
+    else break;
+  }
+  return streak;
+}
+
+function mdSendNotif(title, body) {
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, { body }); } catch (e) {}
+  }
+}
+
+function mdCheckAngelAfterComplete(h) {
+  const today = mdTodayKey();
+  const pKey = mdProfileKeyOf(h);
+  const pName = mdProfileDisplayName(pKey);
+  const targetStreak = Number(h.streakNotifyAfter || 0);
+  if (targetStreak > 0) {
+    const streak = mdCalcStreak(h);
+    if (streak >= targetStreak) {
+      const firedKey = `md_angel_streak_${h.id}_${streak}_${today}`;
+      if (!sessionStorage.getItem(firedKey)) {
+        sessionStorage.setItem(firedKey, '1');
+        const msg = `😇 Aniołek bije brawo! ${pName}: „${h.name}” — ${streak} dni z rzędu!`;
+        mdToast(msg);
+        mdSendNotif('😇 Aniołek bije brawo!', `${pName} ma już ${streak} dni z rzędu z nawykiem: ${h.name}. Super robota!`);
+      }
+    }
+  }
+  const sum = mdGetProfileSummary(pKey);
+  if (sum.onLast) {
+    const due = mdState.habits.filter(x => mdProfileKeyOf(x) === pKey && mdIsDueOn(x, today));
+    const left = due.filter(x => !mdIsCompletedOn(x, today) && !mdIsSkippedOn(x, today));
+    if (due.length > 0 && left.length === 0) {
+      const firedKey = `md_angel_day_${pKey}_${today}`;
+      if (!sessionStorage.getItem(firedKey)) {
+        sessionStorage.setItem(firedKey, '1');
+        const msg = `😇 Dzień zamknięty na 100%! (${pName}) — wszystko odhaczone!`;
+        mdToast(msg);
+        mdSendNotif('😇 Dzień zamknięty na 100%!', `Wszystkie nawyki (${pName}) odhaczone. Aniołek jest dumny!`);
+      }
+    }
+  }
+}
+
 function mdShow(viewId) {
   ['dm-start','dm-play','dm-fb','dm-end','md-list','md-form','md-stats','md-settings'].forEach(id => {
     const el = document.getElementById(id);
@@ -3797,7 +4154,7 @@ function mdShow(viewId) {
 
 function mdOpen() {
   mdFilter = 'todo';
-  mdRenderList();
+  mdSetProfileTab(mdProfileTab || 'self');
   mdShow('md-list');
 }
 
@@ -3806,10 +4163,29 @@ function mdBackToDrogi() {
   mdShow('dm-start');
 }
 
+function mdSetProfileTab(tab) {
+  mdProfileTab = tab;
+  const selfBtn = document.getElementById('mdProfSelf');
+  const famBtn = document.getElementById('mdProfFamily');
+  const selfWrap = document.getElementById('mdSelfWrap');
+  const famWrap = document.getElementById('mdFamilyWrap');
+  if (selfBtn) selfBtn.classList.toggle('active', tab === 'self');
+  if (famBtn) famBtn.classList.toggle('active', tab === 'family');
+  if (selfWrap) selfWrap.classList.toggle('hidden', tab !== 'self');
+  if (famWrap) famWrap.classList.toggle('hidden', tab !== 'family');
+  mdRenderList();
+}
+
+function mdToggleChildCard(childKey) {
+  mdExpandedChild = (mdExpandedChild === childKey) ? null : childKey;
+  mdRenderFamily();
+}
+
 function mdUpdateTile() {
   const today = mdTodayKey();
-  const due = mdState.habits.filter(h => mdIsDueOn(h, today));
+  const due = mdState.habits.filter(h => mdProfileKeyOf(h) === 'self' && mdIsDueOn(h, today));
   const done = due.filter(h => mdIsCompletedOn(h, today) || mdIsSkippedOn(h, today));
+  const famCount = mdGetChildNames().length;
   const badge = document.getElementById('mdTileBadge');
   const fill = document.getElementById('mdTileFill');
   const sub = document.getElementById('mdTileSub');
@@ -3818,9 +4194,10 @@ function mdUpdateTile() {
   if (fill) fill.style.width = `${pct}%`;
   if (sub) {
     const left = Math.max(0, due.length - done.length);
+    const famTxt = famCount ? ` • Rodzina: ${famCount}` : '';
     sub.textContent = due.length === 0
-      ? 'Brak zaplanowanych nawyków na dziś • kliknij, aby dodać'
-      : (left === 0 ? 'Wszystko na dziś zrobione! Kliknij, aby zobaczyć lub dodać' : `Do zrobienia dziś: ${left} • kliknij, aby otworzyć listę`);
+      ? `Brak zaplanowanych nawyków na dziś${famTxt}`
+      : (left === 0 ? `Wszystko na dziś zrobione!${famTxt}` : `Do zrobienia dziś: ${left}${famTxt} • kliknij, aby otworzyć`);
   }
 }
 
@@ -3869,7 +4246,8 @@ function mdToggleHabit(id) {
       h.log[today] = true;
       mdSave();
       mdRenderList();
-      if (mdState.settings?.autoHide && mdFilter === 'todo') {
+      mdCheckAngelAfterComplete(h);
+      if (mdState.settings?.autoHide && mdProfileTab === 'self' && mdFilter === 'todo') {
         mdToast(`✓ Wykonano: ${h.name}`, () => {
           if (prev === undefined) delete h.log[today]; else h.log[today] = prev;
           mdSave();
@@ -3895,7 +4273,8 @@ function mdSetMeasValue(id, rawVal) {
   const doneNow = mdIsCompletedOn(h, today);
   mdSave();
   mdRenderList();
-  if (doneNow && mdState.settings?.autoHide && mdFilter === 'todo') {
+  if (doneNow) mdCheckAngelAfterComplete(h);
+  if (doneNow && mdState.settings?.autoHide && mdProfileTab === 'self' && mdFilter === 'todo') {
     mdToast(`✓ Cel osiągnięty: ${h.name}`, () => {
       if (prev === undefined) delete h.log[today]; else h.log[today] = prev;
       mdSave();
@@ -3935,16 +4314,100 @@ function mdArchiveHabit(id, archiveFlag) {
   mdToast(archiveFlag ? `📦 Zarchiwizowano: ${h.name}` : `↩ Przywrócono: ${h.name}`);
 }
 
+function mdBuildHabitItemHtml(h, today) {
+  const isDone = mdIsCompletedOn(h, today);
+  const isSkip = mdIsSkippedOn(h, today);
+  const val = (h.log && h.log[today] !== undefined && h.log[today] !== 'skip' && h.log[today] !== true) ? h.log[today] : '';
+  const goalTxt = h.type === 'measurable'
+    ? `${h.goalType === 'at_most' ? 'max' : (h.goalType === 'exact' ? '=' : 'min')} ${h.target} ${h.unit || ''}`
+    : 'Tak/Nie';
+  const remTxt = h.reminder ? ` • ⏰ ${h.reminder}` : '';
+  const streakTxt = Number(h.streakNotifyAfter || 0) > 0 ? ` • 😇 ${h.streakNotifyAfter}d` : '';
+  const checkHtml = h.archived
+    ? `<button type="button" class="md-icon-btn" onclick="mdArchiveHabit('${h.id}', false)" title="Przywróć">↩</button>`
+    : (h.type === 'boolean'
+        ? `<button type="button" class="md-check-btn ${isDone ? 'done' : ''}" style="border-color:${isDone ? 'var(--success)' : (h.color || 'var(--primary)')};color:${isDone ? '#fff' : (h.color || 'var(--primary)')}" onclick="mdToggleHabit('${h.id}')">${isDone ? '✓' : ''}</button>`
+        : `<button type="button" class="md-check-btn ${isDone ? 'done' : ''}" style="border-color:${isDone ? 'var(--success)' : (h.color || 'var(--primary)')};color:${isDone ? '#fff' : (h.color || 'var(--primary)')};font-size:0.78rem" onclick="mdSetMeasValue('${h.id}', ${h.target || 1})">${isDone ? '✓' : (val !== '' ? val : '0')}</button>`);
+
+  const measRow = (!h.archived && h.type === 'measurable')
+    ? `<div class="md-meas-row">
+         <input type="number" class="md-meas-input" value="${val}" placeholder="0" onchange="mdSetMeasValue('${h.id}', this.value)">
+         <span style="font-size:0.76rem;color:var(--muted)">/ ${h.target} ${h.unit || ''}</span>
+       </div>`
+    : '';
+
+  const skipBtn = (!h.archived && mdState.settings?.allowSkip && !isDone)
+    ? `<button type="button" class="md-icon-btn" onclick="mdSkipHabit('${h.id}')" title="${isSkip ? 'Cofnij pominięcie' : 'Pomiń dziś'}">${isSkip ? '↩' : '⏭'}</button>`
+    : '';
+
+  return `<div class="md-habit-item ${(isDone || isSkip) ? 'is-done' : ''}">
+    ${checkHtml}
+    <div class="md-habit-body">
+      <div class="md-habit-title" style="color:${h.color || 'var(--text)'}">${h.name}${isSkip ? ' (pominięto)' : ''}</div>
+      <div class="md-habit-meta">${goalTxt}${remTxt}${streakTxt}${h.notes ? ' • ' + h.notes : ''}</div>
+      ${measRow}
+    </div>
+    <div class="md-habit-actions">
+      ${skipBtn}
+      <button type="button" class="md-icon-btn" onclick="mdOpenStats('${h.id}')" title="Statystyki">📊</button>
+      <button type="button" class="md-icon-btn" onclick="mdOpenForm('${h.id}')" title="Edytuj">✎</button>
+    </div>
+  </div>`;
+}
+
+function mdRenderFamily() {
+  const famEl = document.getElementById('mdFamilyList');
+  if (!famEl) return;
+  const today = mdTodayKey();
+  const names = mdGetChildNames();
+  if (!names.length) {
+    famEl.innerHTML = `<div class="pos-box" style="text-align:center">Brak nawyków w zakładce Rodzina.<br>Kliknij <strong>+ Dodaj</strong> i wybierz <strong>Dziecko</strong>, aby wpisać imię.</div>`;
+    return;
+  }
+  famEl.innerHTML = names.map(name => {
+    const pKey = 'child:' + name.toLowerCase();
+    const habits = mdState.habits.filter(h => !h.archived && mdProfileKeyOf(h) === pKey);
+    const due = habits.filter(h => mdIsDueOn(h, today));
+    const done = due.filter(h => mdIsCompletedOn(h, today) || mdIsSkippedOn(h, today));
+    const isOpen = (mdExpandedChild === pKey) || (names.length === 1 && mdExpandedChild === null);
+    const sum = mdGetProfileSummary(pKey);
+    const sumTxt = [sum.time ? `podsumowanie ${sum.time}` : '', sum.onLast ? 'po ostatnim' : ''].filter(Boolean).join(', ');
+    const safeName = name.replace(/'/g, "\\'");
+    const bodyHtml = isOpen
+      ? `<div class="md-child-body">
+          ${habits.length ? habits.map(h => mdBuildHabitItemHtml(h, today)).join('') : '<div style="font-size:0.84rem;color:var(--muted)">Brak nawyków.</div>'}
+          <button type="button" class="btn btn-outline" style="margin-top:6px;min-height:38px;font-size:0.82rem" onclick="mdOpenForm(null, '${safeName}')">+ Dodaj nawyk dla: ${name}</button>
+        </div>`
+      : '';
+    return `<div class="md-child-card">
+      <div class="md-child-hdr" onclick="mdToggleChildCard('${pKey}')">
+        <div>
+          <div class="md-child-name">🧒 ${name}</div>
+          <div class="md-child-meta">Dziś: ${done.length} / ${due.length}${sumTxt ? ' • ' + sumTxt : ''}</div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:800;color:var(--muted)">${isOpen ? '▲' : '▼'}</span>
+      </div>
+      ${bodyHtml}
+    </div>`;
+  }).join('');
+}
+
 function mdRenderList() {
   const today = mdTodayKey();
   const dObj = new Date(today + 'T12:00:00');
   const dayLbl = document.getElementById('mdDayLabel');
   if (dayLbl) dayLbl.textContent = `Dzień: ${dObj.toLocaleDateString('pl-PL', { weekday:'long', day:'numeric', month:'long' })}`;
 
-  const activeDue = mdState.habits.filter(h => mdIsDueOn(h, today));
+  if (mdProfileTab === 'family') {
+    mdRenderFamily();
+    return;
+  }
+
+  const selfHabits = mdState.habits.filter(h => mdProfileKeyOf(h) === 'self');
+  const activeDue = selfHabits.filter(h => mdIsDueOn(h, today));
   const todo = activeDue.filter(h => !mdIsCompletedOn(h, today) && !mdIsSkippedOn(h, today));
   const done = activeDue.filter(h => mdIsCompletedOn(h, today) || mdIsSkippedOn(h, today));
-  const arch = mdState.habits.filter(h => h.archived);
+  const arch = selfHabits.filter(h => h.archived);
 
   document.getElementById('mdCntTodo').textContent = todo.length;
   document.getElementById('mdCntDone').textContent = done.length;
@@ -3967,48 +4430,26 @@ function mdRenderList() {
     return;
   }
   emptyEl.classList.add('hidden');
-  listEl.innerHTML = items.map(h => {
-    const isDone = mdIsCompletedOn(h, today);
-    const isSkip = mdIsSkippedOn(h, today);
-    const val = (h.log && h.log[today] !== undefined && h.log[today] !== 'skip' && h.log[today] !== true) ? h.log[today] : '';
-    const goalTxt = h.type === 'measurable'
-      ? `${h.goalType === 'at_most' ? 'max' : (h.goalType === 'exact' ? '=' : 'min')} ${h.target} ${h.unit || ''}`
-      : 'Tak/Nie';
-    const remTxt = h.reminder ? ` • ⏰ ${h.reminder}` : '';
-    const checkHtml = h.archived
-      ? `<button type="button" class="md-icon-btn" onclick="mdArchiveHabit('${h.id}', false)" title="Przywróć">↩</button>`
-      : (h.type === 'boolean'
-          ? `<button type="button" class="md-check-btn ${isDone ? 'done' : ''}" style="border-color:${isDone ? 'var(--success)' : (h.color || 'var(--primary)')};color:${isDone ? '#fff' : (h.color || 'var(--primary)')}" onclick="mdToggleHabit('${h.id}')">${isDone ? '✓' : ''}</button>`
-          : `<button type="button" class="md-check-btn ${isDone ? 'done' : ''}" style="border-color:${isDone ? 'var(--success)' : (h.color || 'var(--primary)')};color:${isDone ? '#fff' : (h.color || 'var(--primary)')};font-size:0.78rem" onclick="mdSetMeasValue('${h.id}', ${h.target || 1})">${isDone ? '✓' : (val !== '' ? val : '0')}</button>`);
-
-    const measRow = (!h.archived && h.type === 'measurable')
-      ? `<div class="md-meas-row">
-           <input type="number" class="md-meas-input" value="${val}" placeholder="0" onchange="mdSetMeasValue('${h.id}', this.value)">
-           <span style="font-size:0.76rem;color:var(--muted)">/ ${h.target} ${h.unit || ''}</span>
-         </div>`
-      : '';
-
-    const skipBtn = (!h.archived && mdState.settings?.allowSkip && !isDone)
-      ? `<button type="button" class="md-icon-btn" onclick="mdSkipHabit('${h.id}')" title="${isSkip ? 'Cofnij pominięcie' : 'Pomiń dziś'}">${isSkip ? '↩' : '⏭'}</button>`
-      : '';
-
-    return `<div class="md-habit-item ${(isDone || isSkip) ? 'is-done' : ''}">
-      ${checkHtml}
-      <div class="md-habit-body">
-        <div class="md-habit-title" style="color:${h.color || 'var(--text)'}">${h.name}${isSkip ? ' (pominięto)' : ''}</div>
-        <div class="md-habit-meta">${goalTxt}${remTxt}${h.notes ? ' • ' + h.notes : ''}</div>
-        ${measRow}
-      </div>
-      <div class="md-habit-actions">
-        ${skipBtn}
-        <button type="button" class="md-icon-btn" onclick="mdOpenStats('${h.id}')" title="Statystyki">📊</button>
-        <button type="button" class="md-icon-btn" onclick="mdOpenForm('${h.id}')" title="Edytuj">✎</button>
-      </div>
-    </div>`;
-  }).join('');
+  listEl.innerHTML = items.map(h => mdBuildHabitItemHtml(h, today)).join('');
 }
 
 // === FORMULARZ NAWYKU ===
+function mdSetFormWho(who) {
+  mdFormWho = who;
+  document.getElementById('mdWhoSelf').className = who === 'self' ? 'btn btn-primary' : 'btn btn-outline';
+  document.getElementById('mdWhoChild').className = who === 'child' ? 'btn btn-primary' : 'btn btn-outline';
+  document.getElementById('mdChildNameRow').classList.toggle('hidden', who !== 'child');
+  const dl = document.getElementById('mdChildNamesList');
+  if (dl) {
+    dl.innerHTML = mdGetChildNames().map(n => `<option value="${n}"></option>`).join('');
+  }
+  const cName = document.getElementById('mdFChildName').value.trim();
+  const pKey = (who === 'child' && cName) ? 'child:' + cName.toLowerCase() : 'self';
+  const sum = mdGetProfileSummary(pKey);
+  document.getElementById('mdFSumTime').value = sum.time || '';
+  document.getElementById('mdFSumLast').checked = Boolean(sum.onLast);
+}
+
 function mdSetFormType(t) {
   mdFormType = t;
   document.getElementById('mdTypeBool').className = t === 'boolean' ? 'btn btn-primary' : 'btn btn-outline';
@@ -4046,7 +4487,7 @@ function mdApplyTemplate(key) {
   document.getElementById('mdFReminder').value = t.reminder || '';
 }
 
-function mdOpenForm(id) {
+function mdOpenForm(id, presetChildName) {
   mdEditingId = id;
   const isEdit = Boolean(id);
   document.getElementById('mdFormTitle').textContent = isEdit ? 'Edytuj nawyk' : 'Nowy nawyk';
@@ -4055,6 +4496,8 @@ function mdOpenForm(id) {
   if (isEdit) {
     const h = mdState.habits.find(x => x.id === id);
     if (!h) return;
+    document.getElementById('mdFChildName').value = h.childName || '';
+    mdSetFormWho(h.profile === 'child' ? 'child' : 'self');
     document.getElementById('mdFName').value = h.name || '';
     document.getElementById('mdFColor').value = h.color || '#3b82f6';
     document.getElementById('mdFQuestion').value = h.question || '';
@@ -4065,12 +4508,15 @@ function mdOpenForm(id) {
     document.getElementById('mdFFreq').value = h.freq || 'daily';
     document.getElementById('mdFFreqVal').value = h.freqVal || 3;
     document.getElementById('mdFReminder').value = h.reminder || '';
+    document.getElementById('mdFStreakNotify').value = h.streakNotifyAfter || '';
     document.getElementById('mdFNotes').value = h.notes || '';
     document.querySelectorAll('#mdWeekdaysBar .md-pill').forEach(b => {
       b.classList.toggle('active', (h.weekdays || []).includes(Number(b.dataset.d)));
     });
     document.getElementById('mdBtnArchToggle').textContent = h.archived ? '↩ Przywróć z archiwum' : '📦 Archiwizuj nawyk';
   } else {
+    document.getElementById('mdFChildName').value = presetChildName || '';
+    mdSetFormWho((presetChildName || mdProfileTab === 'family') ? 'child' : 'self');
     document.getElementById('mdFName').value = '';
     document.getElementById('mdFColor').value = '#3b82f6';
     document.getElementById('mdFQuestion').value = '';
@@ -4081,6 +4527,7 @@ function mdOpenForm(id) {
     document.getElementById('mdFFreq').value = 'daily';
     document.getElementById('mdFFreqVal').value = 3;
     document.getElementById('mdFReminder').value = '';
+    document.getElementById('mdFStreakNotify').value = '';
     document.getElementById('mdFNotes').value = '';
     document.querySelectorAll('#mdWeekdaysBar .md-pill').forEach(b => b.classList.remove('active'));
   }
@@ -4091,8 +4538,21 @@ function mdOpenForm(id) {
 function mdSaveHabit() {
   const name = document.getElementById('mdFName').value.trim();
   if (!name) { alert('Podaj nazwę nawyku.'); return; }
+  const isChild = mdFormWho === 'child';
+  const childName = isChild ? document.getElementById('mdFChildName').value.trim() : '';
+  if (isChild && !childName) { alert('Podaj imię dziecka.'); return; }
+
+  const pKey = isChild ? 'child:' + childName.toLowerCase() : 'self';
+  mdState.profileSummaries = mdState.profileSummaries || {};
+  mdState.profileSummaries[pKey] = {
+    time: document.getElementById('mdFSumTime').value || '',
+    onLast: Boolean(document.getElementById('mdFSumLast').checked)
+  };
+
   const weekdays = Array.from(document.querySelectorAll('#mdWeekdaysBar .md-pill.active')).map(b => Number(b.dataset.d));
   const payload = {
+    profile: isChild ? 'child' : 'self',
+    childName,
     name,
     color: document.getElementById('mdFColor').value || '#3b82f6',
     question: document.getElementById('mdFQuestion').value.trim(),
@@ -4104,6 +4564,7 @@ function mdSaveHabit() {
     freqVal: Number(document.getElementById('mdFFreqVal').value) || 1,
     weekdays: weekdays.length ? weekdays : [1,2,3,4,5,6,0],
     reminder: document.getElementById('mdFReminder').value || '',
+    streakNotifyAfter: Number(document.getElementById('mdFStreakNotify').value) || 0,
     notes: document.getElementById('mdFNotes').value.trim()
   };
   if (mdEditingId) {
@@ -4112,8 +4573,14 @@ function mdSaveHabit() {
   } else {
     mdState.habits.push(Object.assign({ id: 'h_' + Date.now(), archived: false, log: {} }, payload));
   }
+  if (isChild) {
+    mdProfileTab = 'family';
+    mdExpandedChild = pKey;
+  } else {
+    mdProfileTab = 'self';
+  }
   mdSave();
-  mdRenderList();
+  mdSetProfileTab(mdProfileTab);
   mdShow('md-list');
 }
 
@@ -4140,7 +4607,8 @@ function mdOpenStats(id) {
   mdStatsId = id;
   const h = mdState.habits.find(x => x.id === id);
   if (!h) return;
-  document.getElementById('mdStatsTitle').textContent = h.name;
+  const whoTxt = h.profile === 'child' && h.childName ? `🧒 ${h.childName} • ` : '';
+  document.getElementById('mdStatsTitle').textContent = whoTxt + h.name;
   document.getElementById('mdStatsTitle').style.color = h.color || 'var(--primary)';
   document.getElementById('mdStatsMeta').textContent = (h.question || 'Brak pytania kontrolnego') + (h.reminder ? ` • ⏰ ${h.reminder}` : '');
 
@@ -4152,16 +4620,7 @@ function mdOpenStats(id) {
       if (mdIsCompletedOn(h, k)) done30++;
     }
   }
-  let streak = 0;
-  for (let i = 0; i < 365; i++) {
-    const k = mdTodayKey(-i);
-    const isDue = h.freq !== 'weekdays' || (h.weekdays || []).includes(mdDayOfWeekFromKey(k));
-    if (!isDue) continue;
-    if (mdIsCompletedOn(h, k)) streak++;
-    else if (mdIsSkippedOn(h, k)) continue;
-    else if (i === 0) continue;
-    else break;
-  }
+  const streak = mdCalcStreak(h);
   const total = Object.keys(h.log || {}).filter(k => mdIsCompletedOn(h, k)).length;
   document.getElementById('mdStPct').textContent = (due30 ? Math.round((done30 / due30) * 100) : 0) + '%';
   document.getElementById('mdStStreak').textContent = streak;
@@ -4242,24 +4701,142 @@ function mdResetTemplates() {
   }
 }
 
-// Lekki harmonogram przypomnień podczas otwartej aplikacji
+// Lekki harmonogram przypomnień + podsumowań dnia (Aniołek / Diabełek)
 setInterval(() => {
-  if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const now = new Date();
   const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   const today = mdTodayKey();
+
+  // 1) Przypomnienia dla pojedynczych nawyków (Diabełek, gdy niewykonane)
   mdState.habits.forEach(h => {
     if (h.reminder === hhmm && mdIsDueOn(h, today) && !mdIsCompletedOn(h, today) && !mdIsSkippedOn(h, today)) {
       const firedKey = 'md_notif_' + h.id + '_' + today;
       if (!sessionStorage.getItem(firedKey)) {
         sessionStorage.setItem(firedKey, '1');
-        new Notification('Moja droga — ' + h.name, { body: h.question || 'Czas na Twój nawyk.' });
+        const pName = mdProfileDisplayName(mdProfileKeyOf(h));
+        mdSendNotif('😈 Diabełek zaciera ręce...', `${pName}: nawyk „${h.name}” jeszcze nieodhaczony. Nie daj mu wygrać!`);
       }
+    }
+  });
+
+  // 2) Podsumowania dnia per profil
+  const profileKeys = ['self', ...mdGetChildNames().map(n => 'child:' + n.toLowerCase())];
+  profileKeys.forEach(pKey => {
+    const sum = mdGetProfileSummary(pKey);
+    if (!sum.time || sum.time !== hhmm) return;
+    const firedKey = 'md_sum_' + pKey + '_' + today;
+    if (sessionStorage.getItem(firedKey)) return;
+    const due = mdState.habits.filter(h => mdProfileKeyOf(h) === pKey && mdIsDueOn(h, today));
+    if (!due.length) return;
+    sessionStorage.setItem(firedKey, '1');
+    const left = due.filter(h => !mdIsCompletedOn(h, today) && !mdIsSkippedOn(h, today));
+    const pName = mdProfileDisplayName(pKey);
+    if (left.length === 0) {
+      mdSendNotif(`😇 Idealny dzień – ${pName}`, 'Zero zaległości na liście. Można spokojnie odpocząć!');
+    } else {
+      mdSendNotif(`😈 Diabełek się uśmiecha – ${pName}`, `Na dzisiaj zostało jeszcze ${left.length} nieodhaczonych nawyków. Zdążysz przed snem?`);
     }
   });
 }, 30000);
 
 mdUpdateTile();
+
+
+// === MENU ⋮, USTAWIENIA APLIKACJI I POBIERANIE PLIKU HTML ===
+const APP_META = {
+  version: 'v3.3.4',
+  updatedAt: '2026-12-20',
+  changelog: [
+    'v3.3.4: Przycisk ⋮ otwiera bezpośrednio Ustawienia aplikacji (bez pośredniego menu), usunięto krzyż w tle nagłówka.',
+    'v3.3.3: Dodano menu ⋮ w prawym górnym rogu, okno „Ustawienia aplikacji” z sekcją „O programie” (wersja, data, changelog) oraz pobieranie bieżącego pliku HTML (Blob).',
+    'v3.3.2: Rozbudowa profilowania Mojej drogi (Moje / Rodzina), powiadomienia o seriach i podsumowania dnia.',
+    'v3.3.0: Fiszki 3× do nauki modlitw, zestaw 60 pytań do I Komunii oraz ścieżki Drogi Małego Bohatera i Drogi Łaski.'
+  ]
+};
+
+function renderAppAboutInfo() {
+  const vEl = document.getElementById('appVersionVal');
+  const dEl = document.getElementById('appUpdatedVal');
+  const cEl = document.getElementById('appChangelogList');
+  if (vEl) vEl.textContent = APP_META.version;
+  if (dEl) dEl.textContent = APP_META.updatedAt;
+  if (cEl) {
+    cEl.innerHTML = APP_META.changelog.map(item => `<li>${item}</li>`).join('');
+  }
+}
+
+function openAppSettings() {
+  renderAppAboutInfo();
+  const modal = document.getElementById('appSettingsModal');
+  const statusEl = document.getElementById('downloadStatusMsg');
+  if (statusEl) statusEl.textContent = '';
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeAppSettings() {
+  const modal = document.getElementById('appSettingsModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function handleBackdropClick(e) {
+  if (e.target && e.target.id === 'appSettingsModal') {
+    closeAppSettings();
+  }
+}
+
+function toggleAboutSection() {
+  const body = document.getElementById('aboutSectionBody');
+  const btn = document.getElementById('btnAboutToggle');
+  const arrow = document.getElementById('aboutArrow');
+  if (!body) return;
+  const willShow = body.classList.contains('hidden');
+  body.classList.toggle('hidden', !willShow);
+  if (btn) btn.setAttribute('aria-expanded', String(willShow));
+  if (arrow) arrow.textContent = willShow ? '▲' : '▼';
+}
+
+function getCurrentFileNameFromHref() {
+  try {
+    const href = window.location.href || '';
+    if (!href || href === 'about:blank') return 'katechizm-mobile-v3_3_3.html';
+    const clean = href.split('#')[0].split('?')[0];
+    const last = decodeURIComponent(clean.substring(clean.lastIndexOf('/') + 1));
+    if (last && /\.html?$/i.test(last)) return last;
+  } catch (e) {}
+  return 'katechizm-mobile-v3_3_3.html';
+}
+
+function downloadCurrentHtmlFile() {
+  const statusEl = document.getElementById('downloadStatusMsg');
+  try {
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const filename = getCurrentFileNameFromHref();
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    if (statusEl) {
+      statusEl.style.color = 'var(--success)';
+      statusEl.textContent = `Rozpoczęto pobieranie: ${filename}`;
+    }
+  } catch (err) {
+    if (statusEl) {
+      statusEl.style.color = 'var(--danger)';
+      statusEl.textContent = 'Nie udało się pobrać pliku HTML: ' + (err && err.message ? err.message : err);
+    }
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeAppSettings();
+  }
+});
 
 </script>
 </body>
