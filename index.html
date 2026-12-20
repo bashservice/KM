@@ -438,7 +438,7 @@
     background: #ffffff;
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
     z-index: 100;
   }
@@ -1032,6 +1032,88 @@
     padding: 0;
   }
   .changelog-list li { margin-bottom: 5px; }
+
+  /* Belka Moja Parafia (przeniesiona do zakładki Katechizm / KKK) */
+  .parafia-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: #fffcf7;
+    margin-bottom: 12px;
+  }
+  .parafia-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .parafia-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    margin-bottom: 8px;
+  }
+  .parafia-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .parafia-link-btn {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    padding: 4px 2px;
+    text-align: left;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.94rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    word-break: break-word;
+  }
+  .parafia-link-btn:hover { text-decoration: underline; }
+  .parafia-desc-box {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.86rem;
+    color: var(--text);
+    white-space: pre-line;
+  }
+  .parafia-url-txt {
+    font-size: 0.74rem;
+    color: var(--muted);
+    word-break: break-all;
+    margin-bottom: 4px;
+  }
+  .parafia-form {
+    background: #f8f3eb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+  }
+  .parafia-form textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    resize: vertical;
+  }
+
 </style>
 </head>
 <body>
@@ -1154,10 +1236,11 @@
         <button class="btn btn-outline" style="width:auto;padding:6px 14px;min-height:38px;font-size:0.86rem" onclick="closeSacrament()">← Wszystkie 7 sakramentów</button>
       </div>
 
-    <div class="nav-pair" style="grid-template-columns: repeat(3, 1fr); margin-top:0; margin-bottom:12px;">
+    <div class="nav-pair" style="grid-template-columns: repeat(4, 1fr); margin-top:0; margin-bottom:12px;">
       <button class="btn btn-primary" id="subtab-map" onclick="showBSubTab('map')">🗺 Mapa</button>
       <button class="btn btn-outline" id="subtab-flash" onclick="showBSubTab('flash')">🃏 Fiszki</button>
       <button class="btn btn-outline" id="subtab-quiz" onclick="showBSubTab('quiz')">⚡ Quiz</button>
+      <button class="btn btn-outline" id="subtab-bank" onclick="showBSubTab('bank')">📚 Baza</button>
     </div>
     <div id="b-sub-map">
     <div class="card">
@@ -1215,6 +1298,16 @@
         <div class="quiz-options" id="quizOptions"></div>
         <div id="quizFeedback" style="margin-top:12px;font-weight:700;font-size:0.92rem"></div>
       </div>
+    </div>
+    </div>
+    <div id="b-sub-bank" class="hidden">
+    <div class="card">
+      <div class="controls-col">
+        <input type="text" id="searchInput" placeholder="Szukaj w pytaniach..." oninput="renderBank()">
+        <input type="hidden" id="bankCategory" value="all"><div class="cat-bar" id="bankCategoryBar" role="group" aria-label="Filtrowanie po działach"></div>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px" id="bankCount"></div>
+      <div id="bankList"></div>
     </div>
     </div>
   
@@ -1763,6 +1856,29 @@
 
   <!-- KATECHIZM -->
   <section id="tab-katechizm" class="panel active">
+    <div class="parafia-card" id="mojaParafiaCard">
+      <div class="parafia-hdr" onclick="toggleParafiaBar()">
+        <div>
+          <h2 style="margin:0;font-size:1.06rem;color:var(--primary)">⛪ Moja Parafia</h2>
+          <div style="font-size:0.78rem;color:var(--muted)" id="parafiaSub">Linki do strony parafii (otwierane poza aplikacją) i rozwijane opisy</div>
+        </div>
+        <span id="parafiaArrow" style="font-size:0.88rem;font-weight:800;color:var(--muted)">▼</span>
+      </div>
+      <div id="parafiaBody" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+        <div id="parafiaList"></div>
+        <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.86rem;margin-top:6px" id="btnShowParafiaForm" onclick="toggleParafiaForm()">+ Dodaj link do parafii</button>
+        <div id="parafiaForm" class="parafia-form hidden">
+          <input type="text" id="parafiaNameInput" placeholder="Nazwa linku (np. Strona parafii, Ogłoszenia)">
+          <input type="text" id="parafiaUrlInput" placeholder="Adres URL (np. https://parafia.pl)">
+          <textarea id="parafiaDescInput" placeholder="Informacje lub opis (opcjonalnie, rozwijane przy linku)"></textarea>
+          <div class="nav-pair" style="margin-top:0">
+            <button type="button" class="btn btn-outline" style="min-height:38px;font-size:0.84rem" onclick="cancelParafiaForm()">Anuluj</button>
+            <button type="button" class="btn btn-primary" style="min-height:38px;font-size:0.84rem" onclick="saveParafiaLink()">Zatwierdź</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Belka 1 (domyślnie zwinięta): Katechizm Kościoła Katolickiego -->
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="toggleKKKBar()">
@@ -1809,15 +1925,11 @@
         <div id="litList"></div>
       </div>
     </div>
-  </section>
-
-  <!-- MODLITWY -->
-  <section id="tab-prayers" class="panel">
-    <!-- Belka 1 (zwinięta): Modlitwy i Obrzęd -->
+    <!-- Belka Modlitwy (przeniesiona z zakładki Modlitwy) -->
     <div class="card" style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="togglePrayersRef()">
         <div>
-          <h2 style="margin:0;font-size:1.08rem;color:var(--primary)">📖 Modlitwy i Obrzęd (tekst do czytania)</h2>
+          <h2 style="margin:0;font-size:1.08rem;color:var(--primary)">🙏 Modlitwy</h2>
           <div style="font-size:0.78rem;color:var(--muted)">Kliknij, aby rozwinąć lub zwinąć pełne teksty modlitw</div>
         </div>
         <span id="prayersRefArrow" style="font-size:0.88rem;font-weight:800;color:var(--muted)">▼</span>
@@ -1828,28 +1940,13 @@
     </div>
 
   </section>
-
-
-  <!-- BAZA PYTAŃ -->
-  <section id="tab-bank" class="panel">
-    <div class="card">
-      <div class="controls-col">
-        <input type="text" id="searchInput" placeholder="Szukaj w pytaniach..." oninput="renderBank()">
-        <input type="hidden" id="bankCategory" value="all"><div class="cat-bar" id="bankCategoryBar" role="group" aria-label="Filtrowanie po działach"></div>
-      </div>
-      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px" id="bankCount"></div>
-      <div id="bankList"></div>
-    </div>
-  </section>
 </div>
 
 <!-- Dolna nawigacja jak w aplikacji mobilnej -->
-<nav class="bottom-nav">
+<nav class="bottom-nav" style="grid-template-columns: repeat(3, 1fr);">
   <button class="active" onclick="showTab('katechizm')"><span class="ico">📖</span><span>KKK</span></button>
   <button onclick="showTab('sakramenty')"><span class="ico">✨</span><span>Sakramenty</span></button>
   <button onclick="showTab('codziennosc')"><span class="ico">🛡️</span><span>Codzienność</span></button>
-  <button onclick="showTab('prayers')"><span class="ico">🙏</span><span>Modlitwy</span></button>
-  <button onclick="showTab('bank')"><span class="ico">📚</span><span>Baza</span></button>
 </nav>
 
 <script>
@@ -2098,7 +2195,7 @@ function showTab(name) {
   document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
   const target = document.getElementById('tab-' + name);
   if (target) target.classList.add('active');
-  const order = ['katechizm','sakramenty','codziennosc','prayers','bank'];
+  const order = ['katechizm','sakramenty','codziennosc'];
   const idx = order.indexOf(name);
   if (idx >= 0) document.querySelectorAll('nav.bottom-nav button')[idx].classList.add('active');
   const statsWrap = document.getElementById('bierzmowanieStatsWrap');
@@ -2110,12 +2207,13 @@ function showTab(name) {
 }
 
 function showBSubTab(sub) {
-  ['map','flash','quiz'].forEach(k => {
+  ['map','flash','quiz','bank'].forEach(k => {
     const el = document.getElementById('b-sub-' + k);
     const btn = document.getElementById('subtab-' + k);
     if (el) el.classList.toggle('hidden', k !== sub);
     if (btn) btn.className = (k === sub) ? 'btn btn-primary' : 'btn btn-outline';
   });
+  if (sub === 'bank' && typeof renderBank === 'function') renderBank();
 }
 
 function buildCategoryBar(barId, inputId, onChangeFn) {
@@ -4175,7 +4273,7 @@ function mdFindPrayerForHabit(habit) {
 }
 
 function mdOpenPrayerByIndex(idx) {
-  showTab('prayers');
+  showTab('katechizm');
   const body = document.getElementById('prayersRefBody');
   const ar = document.getElementById('prayersRefArrow');
   if (body && body.classList.contains('hidden')) {
@@ -4217,31 +4315,31 @@ function mdCheckAngelAfterComplete(h) {
   const today = mdTodayKey();
   const pKey = mdProfileKeyOf(h);
   const pName = mdProfileDisplayName(pKey);
+  const streak = mdCalcStreak(h);
   const targetStreak = Number(h.streakNotifyAfter || 0);
-  if (targetStreak > 0) {
-    const streak = mdCalcStreak(h);
-    if (streak >= targetStreak) {
-      const firedKey = `md_angel_streak_${h.id}_${streak}_${today}`;
-      if (!sessionStorage.getItem(firedKey)) {
-        sessionStorage.setItem(firedKey, '1');
-        const msg = `😇 Aniołek bije brawo! ${pName}: „${h.name}” — ${streak} dni z rzędu!`;
-        mdToast(msg);
-        mdSendNotif('😇 Aniołek bije brawo!', `${pName} ma już ${streak} dni z rzędu z nawykiem: ${h.name}. Super robota!`);
-      }
+  if (targetStreak > 0 && streak >= targetStreak) {
+    const firedKey = `md_angel_streak_${h.id}_${streak}_${today}`;
+    if (!sessionStorage.getItem(firedKey)) {
+      sessionStorage.setItem(firedKey, '1');
+      const msg = `😇 Aniołek bije brawo! ${pName}: „${h.name}” — ${streak} dni z rzędu!`;
+      mdToast(msg);
+      mdSendNotif('😇 Aniołek bije brawo!', `${pName} ma już ${streak} dni z rzędu z nawykiem: ${h.name}. Super robota!`);
     }
+  } else {
+    const msg = `😇 Aniołek się cieszy! ${pName}: „${h.name}” (seria: ${streak} d.)`;
+    mdToast(msg);
+    mdSendNotif('😇 Aniołek się cieszy!', `${pName}: odhaczono „${h.name}” (seria: ${streak} d.).`);
   }
   const sum = mdGetProfileSummary(pKey);
-  if (sum.onLast) {
-    const due = mdState.habits.filter(x => mdProfileKeyOf(x) === pKey && mdIsDueOn(x, today));
-    const left = due.filter(x => !mdIsCompletedOn(x, today) && !mdIsSkippedOn(x, today));
-    if (due.length > 0 && left.length === 0) {
-      const firedKey = `md_angel_day_${pKey}_${today}`;
-      if (!sessionStorage.getItem(firedKey)) {
-        sessionStorage.setItem(firedKey, '1');
-        const msg = `😇 Dzień zamknięty na 100%! (${pName}) — wszystko odhaczone!`;
-        mdToast(msg);
-        mdSendNotif('😇 Dzień zamknięty na 100%!', `Wszystkie nawyki (${pName}) odhaczone. Aniołek jest dumny!`);
-      }
+  const due = mdState.habits.filter(x => mdProfileKeyOf(x) === pKey && mdIsDueOn(x, today));
+  const left = due.filter(x => !mdIsCompletedOn(x, today) && !mdIsSkippedOn(x, today));
+  if (due.length > 0 && left.length === 0) {
+    const firedKey = `md_angel_day_${pKey}_${today}`;
+    if (!sessionStorage.getItem(firedKey)) {
+      sessionStorage.setItem(firedKey, '1');
+      const msg = `😇 Dzień zamknięty na 100%! (${pName}) — wszystko odhaczone!`;
+      mdToast(msg);
+      mdSendNotif('😇 Dzień zamknięty na 100%!', `Wszystkie nawyki (${pName}) odhaczone. Aniołek jest dumny!`);
     }
   }
 }
@@ -4351,7 +4449,7 @@ function mdToggleHabit(id) {
       mdRenderList();
       mdCheckAngelAfterComplete(h);
       if (mdState.settings?.autoHide && mdProfileTab === 'self' && mdFilter === 'todo') {
-        mdToast(`✓ Wykonano: ${h.name}`, () => {
+        mdToast(`😇 Wykonano: ${h.name}`, () => {
           if (prev === undefined) delete h.log[today]; else h.log[today] = prev;
           mdSave();
           mdRenderList();
@@ -4400,7 +4498,7 @@ function mdSkipHabit(id) {
   mdSave();
   mdRenderList();
   if (h.log[today] === 'skip') {
-    mdToast(`⏭ Pominięto dziś: ${h.name}`, () => {
+    mdToast(`😈 Diabełek szepcze — pominięto dziś: ${h.name}`, () => {
       if (prev === undefined) delete h.log[today]; else h.log[today] = prev;
       mdSave();
       mdRenderList();
@@ -5216,6 +5314,146 @@ function renderLitCalendar() {
   el.innerHTML = filtered.slice(0, 300).map(ev => litRenderCard(ev, '')).join('');
 }
 renderLitCalendar();
+
+
+// === MOJA PARAFIA (dowolna liczba linków, zewnętrzne otwieranie, rozwijany opis) ===
+const PARAFIA_KEY = 'katechizm_moja_parafia_v1';
+let parafiaLinks = (function() {
+  try {
+    const raw = localStorage.getItem(PARAFIA_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) return arr;
+    }
+  } catch (e) {}
+  return [];
+})();
+let parafiaOpenId = null;
+
+function saveParafiaStorage() {
+  localStorage.setItem(PARAFIA_KEY, JSON.stringify(parafiaLinks));
+}
+
+function toggleParafiaBar() {
+  const body = document.getElementById('parafiaBody');
+  const ar = document.getElementById('parafiaArrow');
+  if (!body) return;
+  const willShow = body.classList.contains('hidden');
+  body.classList.toggle('hidden', !willShow);
+  if (ar) ar.textContent = willShow ? '▲' : '▼';
+  if (willShow) renderParafiaList();
+}
+
+function toggleParafiaForm() {
+  const form = document.getElementById('parafiaForm');
+  const btn = document.getElementById('btnShowParafiaForm');
+  if (!form) return;
+  form.classList.remove('hidden');
+  if (btn) btn.classList.add('hidden');
+  document.getElementById('parafiaNameInput').focus();
+}
+
+function cancelParafiaForm() {
+  const form = document.getElementById('parafiaForm');
+  const btn = document.getElementById('btnShowParafiaForm');
+  if (form) form.classList.add('hidden');
+  if (btn) btn.classList.remove('hidden');
+  document.getElementById('parafiaNameInput').value = '';
+  document.getElementById('parafiaUrlInput').value = '';
+  document.getElementById('parafiaDescInput').value = '';
+}
+
+function normalizeParafiaUrl(raw) {
+  const s = (raw || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  return 'https://' + s;
+}
+
+function escapeParafiaHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function saveParafiaLink() {
+  const nameRaw = document.getElementById('parafiaNameInput').value.trim();
+  const urlNormalized = normalizeParafiaUrl(document.getElementById('parafiaUrlInput').value);
+  const descRaw = document.getElementById('parafiaDescInput').value.trim();
+  if (!urlNormalized) {
+    alert('Podaj adres URL strony parafii.');
+    return;
+  }
+  const name = nameRaw || urlNormalized;
+  parafiaLinks.push({
+    id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    name,
+    url: urlNormalized,
+    desc: descRaw
+  });
+  saveParafiaStorage();
+  cancelParafiaForm();
+  renderParafiaList();
+  mdToast(`⛪ Dodano link: ${name}`);
+}
+
+function openParafiaExternal(url) {
+  const safe = normalizeParafiaUrl(url);
+  if (!safe || !/^https?:\/\//i.test(safe)) return;
+  window.open(safe, '_blank', 'noopener,noreferrer');
+}
+
+function toggleParafiaDesc(id) {
+  parafiaOpenId = (parafiaOpenId === id) ? null : id;
+  renderParafiaList();
+}
+
+function deleteParafiaLink(id) {
+  const item = parafiaLinks.find(x => x.id === id);
+  if (!item) return;
+  if (confirm(`Usunąć link „${item.name}”?`)) {
+    parafiaLinks = parafiaLinks.filter(x => x.id !== id);
+    if (parafiaOpenId === id) parafiaOpenId = null;
+    saveParafiaStorage();
+    renderParafiaList();
+  }
+}
+
+function renderParafiaList() {
+  const listEl = document.getElementById('parafiaList');
+  const subEl = document.getElementById('parafiaSub');
+  if (subEl) {
+    subEl.textContent = parafiaLinks.length
+      ? `Zapisane linki: ${parafiaLinks.length} • kliknięcie otwiera stronę poza aplikacją`
+      : 'Brak dodanych linków — kliknij, aby dodać stronę parafii';
+  }
+  if (!listEl) return;
+  if (!parafiaLinks.length) {
+    listEl.innerHTML = '<div style="font-size:0.84rem;color:var(--muted);padding:4px 0">Nie dodano jeszcze żadnego linku do parafii.</div>';
+    return;
+  }
+  listEl.innerHTML = parafiaLinks.map(item => {
+    const hasDesc = Boolean(item.desc && item.desc.trim());
+    const isExpanded = parafiaOpenId === item.id;
+    const descHtml = hasDesc
+      ? `<div class="parafia-desc-box${isExpanded ? '' : ' hidden'}"><div class="parafia-url-txt">${escapeParafiaHtml(item.url)}</div><div>${escapeParafiaHtml(item.desc)}</div></div>`
+      : `<div class="parafia-desc-box${isExpanded ? '' : ' hidden'}"><div class="parafia-url-txt">${escapeParafiaHtml(item.url)}</div><div style="color:var(--muted)">Brak dodatkowego opisu.</div></div>`;
+    return `<div class="parafia-item">
+      <div class="parafia-item-top">
+        <button type="button" class="parafia-link-btn" onclick="openParafiaExternal('${escapeParafiaHtml(item.url)}')" title="Otwórz poza aplikacją">
+          <span>🔗</span>
+          <span>${escapeParafiaHtml(item.name)}</span>
+        </button>
+        <button type="button" class="md-icon-btn" onclick="toggleParafiaDesc('${item.id}')" title="Rozwiń informacje / opis">${isExpanded ? '▲' : '▼'}</button>
+        <button type="button" class="md-icon-btn" onclick="deleteParafiaLink('${item.id}')" title="Usuń">🗑</button>
+      </div>
+      ${descHtml}
+    </div>`;
+  }).join('');
+}
+renderParafiaList();
 
 </script>
 </body>
