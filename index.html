@@ -26,7 +26,7 @@
     --danger-bg: #fcebef;
     --shadow: 0 4px 16px rgba(36, 28, 24, 0.07);
     --radius: 16px;
-    --nav-h: 68px;
+    --nav-h: 48px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -449,15 +449,15 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    font-size: 0.68rem;
+    gap: 1px;
+    font-size: 0.66rem;
     font-weight: 700;
     cursor: pointer;
-    padding: 6px 2px;
+    padding: 3px 2px;
   }
   nav.bottom-nav button .ico {
-    font-size: 1.25rem;
-    line-height: 1.1;
+    font-size: 1.05rem;
+    line-height: 1.05;
   }
   nav.bottom-nav button.active {
     color: var(--primary);
@@ -904,7 +904,7 @@
   /* Menu ⋮ w prawym górnym rogu nagłówka */
   .header-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
     position: relative;
@@ -1128,6 +1128,169 @@
     font-size: 1.12rem;
     color: var(--primary);
   }
+
+  /* === MOJE ZAKŁADKI (Quick Links w Ustawieniach) === */
+  .ql-section {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    background: #fffcf7;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+  }
+  .ql-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .ql-hdr-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .ql-count {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f2eadc;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .ql-list {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .ql-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  .ql-item-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 0;
+    flex: 1;
+  }
+  .ql-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .ql-btn-sm {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    border-radius: 8px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ql-btn-sm:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .ql-btn-sm.del {
+    color: var(--danger);
+    border-color: #eab3bc;
+    background: #fff7f8;
+  }
+  .ql-picker-grid {
+    display: grid;
+    gap: 6px;
+    max-height: 52vh;
+    overflow-y: auto;
+    margin-bottom: 12px;
+  }
+  .ql-picker-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fffcf7;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ql-picker-item.selected {
+    border-color: var(--primary);
+    background: #fdf0f1;
+  }
+  .ql-picker-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  .ql-picker-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+  .ql-picker-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .ql-picker-sub {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .ql-empty {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-align: center;
+    padding: 8px 4px;
+  }
+  nav.bottom-nav button.ql-nav-btn span.lbl {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 0 2px;
+  }
+
+  .ql-picker-item.locked {
+    opacity: 0.68;
+    background: #f2ece2;
+    border-style: dashed;
+    border-color: var(--border);
+    cursor: not-allowed;
+  }
+  .ql-picker-item.locked input[type="checkbox"] {
+    cursor: not-allowed;
+  }
+  .ql-badge-locked {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--muted);
+    background: #e4dbcd;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-left: 6px;
+  }
 </style>
 </head>
 <body>
@@ -1135,8 +1298,7 @@
   <header>
     <div class="header-row">
       <div>
-        <h1>✝ Katechizm</h1>
-        <p>Kompendium codzienności • Sakramenty, KKK, Modlitwy, Spowiedź dorosłych</p>
+        <h1>✝ Katechizm mobilny</h1>
       </div>
       <button type="button" class="menu-dots-btn" id="btnHeaderMenu" aria-label="Ustawienia aplikacji" onclick="openAppSettings()">⋮</button>
     </div>
@@ -1149,6 +1311,7 @@
         <button type="button" class="md-icon-btn" onclick="closeAppSettings()" aria-label="Zamknij">✕</button>
       </div>
 
+      <div id="settingsMainView">
       <div class="about-accordion">
         <button type="button" class="about-accordion-btn" id="btnAboutToggle" aria-expanded="true" onclick="toggleAboutSection()">
           <span>ℹ O programie</span>
@@ -1157,18 +1320,47 @@
         <div class="about-accordion-body" id="aboutSectionBody">
           <div class="about-meta-row">
             <span style="color:var(--muted)">Wersja</span>
-            <strong id="appVersionVal">v5.6-v2.4</strong>
+            <strong id="appVersionVal">v21 (katechizm_mobilny_v21.html)</strong>
           </div>
           <div class="about-meta-row">
             <span style="color:var(--muted)">Data aktualizacji</span>
-            <strong id="appUpdatedVal">2026-12-20</strong>
+            <strong id="appUpdatedVal">2026-12-21</strong>
           </div>
 
         </div>
       </div>
 
-      <button type="button" class="btn btn-primary" onclick="downloadCurrentHtmlFile()">⬇ Pobierz plik HTML</button>
-      <div id="downloadStatusMsg" style="margin-top:8px;font-size:0.8rem;color:var(--muted);text-align:center"></div>
+        <div class="ql-section">
+          <div class="ql-hdr">
+            <span class="ql-hdr-title">➕ Moje zakładki</span>
+            <span class="ql-count" id="qlCountBadge">0 / 4</span>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px">
+            Przypnij do 4 wybranych belek jako osobne zakładki na dolnym pasku nawigacji.
+          </div>
+          <div class="ql-list" id="qlPinnedList"></div>
+          <button type="button" class="btn btn-secondary" style="min-height:40px;font-size:0.88rem" id="btnOpenQlPicker" onclick="openQuickLinksPicker()">+ Dodaj belkę</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="downloadCurrentHtmlFile()">⬇ Pobierz plik HTML</button>
+        <div id="downloadStatusMsg" style="margin-top:8px;font-size:0.8rem;color:var(--muted);text-align:center"></div>
+      </div>
+
+      <div id="settingsQlPickerView" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <button type="button" class="btn btn-outline" style="width:auto;min-height:36px;padding:6px 12px;font-size:0.82rem" onclick="closeQuickLinksPicker()">← Wróć</button>
+          <span class="ql-count" id="qlPickerCount">0 / 4 wybrane</span>
+        </div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">
+          Zaznacz belki/widoki do przypięcia (maks. 4). Każda wybrana belka utworzy osobną zakładkę na dolnym pasku.
+        </div>
+        <div class="ql-picker-grid" id="qlPickerGrid"></div>
+        <div id="qlPickerMsg" style="font-size:0.78rem;color:var(--danger);margin-bottom:8px;text-align:center"></div>
+        <div class="nav-pair" style="margin-top:0">
+          <button type="button" class="btn btn-outline" style="min-height:42px;font-size:0.88rem" onclick="closeQuickLinksPicker()">Anuluj</button>
+          <button type="button" class="btn btn-primary" style="min-height:42px;font-size:0.88rem" onclick="saveQuickLinksPicker()">Zapisz zmiany</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1548,6 +1740,110 @@
         </div>
 
         <div id="kkk-page-parafia" class="hidden">
+          <!-- Dodatkowa belka Informacje (widoczna po wypełnieniu arkusza) -->
+          <div id="parafiaInfoBar" class="parafia-card hidden" style="margin-bottom:12px">
+            <div class="parafia-hdr" onclick="toggleParafiaInfoBar()">
+              <div>
+                <strong style="color:var(--primary);font-size:0.98rem">ℹ️ Informacje</strong>
+                <div style="font-size:0.76rem;color:var(--muted)" id="parafiaInfoBarSub">Dane parafii, msze św., nabożeństwa, spowiedź, adoracja, kancelaria</div>
+              </div>
+              <span id="parafiaInfoBarArrow" style="font-weight:800;color:var(--muted)">▼</span>
+            </div>
+            <div id="parafiaInfoBarBody" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.86rem"></div>
+            <div style="display:flex;gap:6px;margin-top:10px">
+              <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.82rem" onclick="openParafiaInfoWizard()">✎ Edytuj informacje</button>
+              <button type="button" class="btn btn-danger" style="min-height:36px;font-size:0.82rem;width:auto" onclick="deleteParafiaInfo()">🗑</button>
+            </div>
+          </div>
+
+          <!-- Przycisk uruchamiający 7-krokowy arkusz -->
+          <button type="button" class="btn btn-secondary" style="min-height:40px;font-size:0.86rem;margin-bottom:8px" id="btnOpenParafiaInfo" onclick="openParafiaInfoWizard()">+ Dodaj informacje</button>
+
+          <!-- 7-krokowy arkusz informacji o parafii -->
+          <div id="parafiaInfoWizard" class="parafia-form hidden" style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="color:var(--primary)" id="piStepTitle">Krok 1 z 7: Dane podstawowe</strong>
+              <button type="button" class="md-icon-btn" onclick="closeParafiaInfoWizard()">✕</button>
+            </div>
+
+            <!-- Krok 1: Dane podstawowe -->
+            <div id="pi-step-1" class="pi-step" style="display:grid;gap:8px">
+              <input type="text" id="piNazwa" placeholder="Nazwa Parafii">
+              <input type="text" id="piAdres" placeholder="Adres: ul. ..., XX-XXX Miejscowość">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <input type="text" id="piNip" placeholder="NIP">
+                <input type="text" id="piRegon" placeholder="REGON">
+              </div>
+              <div>
+                <label style="font-size:0.78rem;font-weight:700;color:var(--muted)">Telefony do Parafii</label>
+                <div id="piPhonesList" style="display:grid;gap:6px;margin-top:4px"></div>
+                <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem;margin-top:6px" onclick="piAddSimpleRow('piPhonesList', 'tel. ...')">+ Dodaj telefon</button>
+              </div>
+              <input type="text" id="piDyzur" placeholder="Dyżur telefoniczny w dni powszednie">
+              <div>
+                <input type="text" id="piEmail" placeholder="email: nazwa@domena.pl">
+                <div id="piEmailErr" class="hidden" style="color:var(--danger);font-size:0.75rem;margin-top:3px">Podaj poprawny adres e-mail.</div>
+              </div>
+              <input type="text" id="piKonto" placeholder="Konto bankowe: XX XXXX XXXX XXXX XXXX XXXX XXXX">
+              <input type="text" id="piStronaUrl" placeholder="Strona parafii: url">
+              <input type="text" id="piOgloszeniaUrl" placeholder="Ogłoszenia: url">
+            </div>
+
+            <!-- Krok 2: Msze św. -->
+            <div id="pi-step-2" class="pi-step hidden" style="display:grid;gap:8px">
+              <div>
+                <label style="font-size:0.78rem;font-weight:700;color:var(--muted)">Niedziela (godz. XX:XX)</label>
+                <div id="piMszeNiedzList" style="display:grid;gap:6px;margin-top:4px"></div>
+                <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem;margin-top:6px" onclick="piAddSimpleRow('piMszeNiedzList', 'np. 07:00, 08:30')">+ Dodaj godzinę</button>
+              </div>
+              <div>
+                <label style="font-size:0.78rem;font-weight:700;color:var(--muted)">Dni powszednie (godz. XX:XX)</label>
+                <div id="piMszePowList" style="display:grid;gap:6px;margin-top:4px"></div>
+                <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem;margin-top:6px" onclick="piAddSimpleRow('piMszePowList', 'np. 18:00')">+ Dodaj godzinę</button>
+              </div>
+            </div>
+
+            <!-- Krok 3: Nabożeństwa -->
+            <div id="pi-step-3" class="pi-step hidden" style="display:grid;gap:8px">
+              <div id="piNabozenstwaList" style="display:grid;gap:8px"></div>
+              <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem" onclick="piAddNabozenstwoRow()">+ Dodaj nabożeństwo</button>
+            </div>
+
+            <!-- Krok 4: Spowiedź -->
+            <div id="pi-step-4" class="pi-step hidden" style="display:grid;gap:8px">
+              <div id="piSpowiedzList" style="display:grid;gap:8px"></div>
+              <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem" onclick="piAddScheduleRow('piSpowiedzList')">+ Dodaj termin spowiedzi</button>
+            </div>
+
+            <!-- Krok 5: Adoracja Najświętszego Sakramentu -->
+            <div id="pi-step-5" class="pi-step hidden" style="display:grid;gap:8px">
+              <div id="piAdoracjaList" style="display:grid;gap:8px"></div>
+              <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem" onclick="piAddScheduleRow('piAdoracjaList')">+ Dodaj termin adoracji</button>
+            </div>
+
+            <!-- Krok 6: Kancelaria -->
+            <div id="pi-step-6" class="pi-step hidden" style="display:grid;gap:8px">
+              <label style="font-size:0.78rem;font-weight:700;color:var(--muted)">Godziny otwarcia kancelarii</label>
+              <div id="piKancelariaList" style="display:grid;gap:8px"></div>
+              <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem" onclick="piAddScheduleRow('piKancelariaList')">+ Dodaj termin</button>
+              <div style="margin-top:4px">
+                <label style="font-size:0.78rem;font-weight:700;color:var(--muted)">Telefony do kancelarii</label>
+                <div id="piKancelariaPhonesList" style="display:grid;gap:6px;margin-top:4px"></div>
+                <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem;margin-top:6px" onclick="piAddSimpleRow('piKancelariaPhonesList', 'tel. ...')">+ Dodaj telefon</button>
+              </div>
+            </div>
+
+            <!-- Krok 7: Inne -->
+            <div id="pi-step-7" class="pi-step hidden" style="display:grid;gap:8px">
+              <textarea id="piInne" placeholder="Dodatkowe informacje o parafii..." style="min-height:110px"></textarea>
+            </div>
+
+            <div class="nav-pair" style="margin-top:6px">
+              <button type="button" class="btn btn-outline" style="min-height:38px;font-size:0.84rem" id="piBtnPrev" onclick="piMoveStep(-1)">← Wstecz</button>
+              <button type="button" class="btn btn-primary" style="min-height:38px;font-size:0.84rem" id="piBtnNext" onclick="piMoveStep(1)">Dalej →</button>
+            </div>
+          </div>
+
           <div id="parafiaList"><div class="parafia-item">
       <div class="parafia-item-top">
         <button type="button" class="parafia-link-btn" onclick="openParafiaExternal('https://warszawa.michalici.pl/co-gdzie-kiedy')" title="Otwórz poza aplikacją">
@@ -3462,9 +3758,9 @@ Wierzę w Ducha Świętego, Pana i Ożywiciela, który od Ojca i Syna pochodzi. 
 </div>
 
 <!-- Dolna nawigacja jak w aplikacji mobilnej -->
-<nav class="bottom-nav" style="grid-template-columns: repeat(2, 1fr);">
-  <button class="active" onclick="showTab('katechizm')"><span class="ico">📖</span><span>KKK</span></button>
-  <button onclick="showTab('codziennosc')" class=""><span class="ico">🛡️</span><span>Codzienność</span></button>
+<nav class="bottom-nav" id="bottomNav" style="grid-template-columns: repeat(2, 1fr);">
+  <button class="active" data-tab="katechizm" onclick="showTab('katechizm')"><span class="ico">📖</span><span class="lbl">KKK</span></button>
+  <button data-tab="codziennosc" onclick="showTab('codziennosc')"><span class="ico">🛡️</span><span class="lbl">Codzienność</span></button>
 </nav>
 
 <script>
@@ -6557,9 +6853,11 @@ mdUpdateTile();
 
 // === MENU ⋮, USTAWIENIA APLIKACJI I POBIERANIE PLIKU HTML ===
 const APP_META = {
-  version: 'v5.6-v2.4',
-  updatedAt: '2026-12-20',
-  changelog: []
+  version: 'v21 (katechizm_mobilny_v21.html)',
+  updatedAt: '2026-12-21',
+  changelog: [
+    'v21: Dodano funkcję „Dodaj informacje” na stronie Parafii (7-krokowy arkusz z walidacją e-mail, polami dynamicznymi + oraz dodatkową belką Informacje).'
+  ]
 };
 
 function renderAppAboutInfo() {
@@ -6606,12 +6904,12 @@ function toggleAboutSection() {
 function getCurrentFileNameFromHref() {
   try {
     const href = window.location.href || '';
-    if (!href || href === 'about:blank') return 'katechizm-mobile-v5_5.html';
+    if (!href || href === 'about:blank') return 'katechizm_mobilny_v21.html';
     const clean = href.split('#')[0].split('?')[0];
     const last = decodeURIComponent(clean.substring(clean.lastIndexOf('/') + 1));
     if (last && /\.html?$/i.test(last)) return last;
   } catch (e) {}
-  return 'katechizm-mobile-v5_5.html';
+  return 'katechizm_mobilny_v21.html';
 }
 
 function downloadCurrentHtmlFile() {
@@ -7093,6 +7391,616 @@ function renderParafiaList() {
   }).join('');
 }
 renderParafiaList();
+
+
+// === KOLOR NAGŁÓWKA ZALEŻNY OD KALENDARZA LITURGICZNEGO ===
+function getTodayIsoLocal() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function applyLiturgicalHeaderTheme() {
+  if (typeof LIT_EVENTS === 'undefined' || !LIT_EVENTS.length) return;
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  const today = getTodayIsoLocal();
+  let ev = LIT_EVENTS.find(e => e.date === today);
+  if (!ev) {
+    // Jeśli brak wpisu dokładnie na dziś, użyj najbliższego wcześniejszego dnia
+    for (let i = LIT_EVENTS.length - 1; i >= 0; i--) {
+      if (LIT_EVENTS[i].date <= today) { ev = LIT_EVENTS[i]; break; }
+    }
+  }
+  const colorInfo = (ev && typeof litGetColorInfo === 'function')
+    ? litGetColorInfo(ev.desc)
+    : { name: 'Czerwony' };
+
+  const themes = {
+    'Fioletowy': {
+      bg: 'linear-gradient(135deg, #6d3b96 0%, #482266 100%)',
+      shadow: '0 6px 20px rgba(72, 34, 102, 0.28)',
+      text: '#ffffff',
+      meta: '#6d3b96',
+      btnBg: 'rgba(255, 255, 255, 0.16)',
+      btnBorder: 'rgba(255, 255, 255, 0.28)'
+    },
+    'Różowy': {
+      bg: 'linear-gradient(135deg, #d97aa5 0%, #9f4770 100%)',
+      shadow: '0 6px 20px rgba(159, 71, 112, 0.26)',
+      text: '#ffffff',
+      meta: '#d97aa5',
+      btnBg: 'rgba(255, 255, 255, 0.18)',
+      btnBorder: 'rgba(255, 255, 255, 0.32)'
+    },
+    'Czerwony': {
+      bg: 'linear-gradient(135deg, #a62639 0%, #6e1420 100%)',
+      shadow: '0 6px 20px rgba(139, 30, 45, 0.26)',
+      text: '#ffffff',
+      meta: '#a62639',
+      btnBg: 'rgba(255, 255, 255, 0.16)',
+      btnBorder: 'rgba(255, 255, 255, 0.28)'
+    },
+    'Zielony': {
+      bg: 'linear-gradient(135deg, #2a7b4c 0%, #195031 100%)',
+      shadow: '0 6px 20px rgba(25, 80, 49, 0.26)',
+      text: '#ffffff',
+      meta: '#2a7b4c',
+      btnBg: 'rgba(255, 255, 255, 0.16)',
+      btnBorder: 'rgba(255, 255, 255, 0.28)'
+    },
+    'Złoty': {
+      bg: 'linear-gradient(135deg, #d4a02a 0%, #8f6914 100%)',
+      shadow: '0 6px 20px rgba(143, 105, 20, 0.28)',
+      text: '#ffffff',
+      meta: '#b5841d',
+      btnBg: 'rgba(255, 255, 255, 0.2)',
+      btnBorder: 'rgba(255, 255, 255, 0.35)'
+    },
+    'Biały / Złoty': {
+      bg: 'linear-gradient(135deg, #fffdf7 0%, #f3e4bd 100%)',
+      shadow: '0 6px 20px rgba(176, 134, 42, 0.22)',
+      text: '#3b2b13',
+      meta: '#e8d297',
+      btnBg: 'rgba(59, 43, 19, 0.08)',
+      btnBorder: 'rgba(59, 43, 19, 0.18)'
+    },
+    'Biały': {
+      bg: 'linear-gradient(135deg, #ffffff 0%, #efe6d4 100%)',
+      shadow: '0 6px 20px rgba(36, 28, 24, 0.12)',
+      text: '#241c18',
+      meta: '#efe6d4',
+      btnBg: 'rgba(36, 28, 24, 0.08)',
+      btnBorder: 'rgba(36, 28, 24, 0.18)'
+    }
+  };
+
+  const t = themes[colorInfo.name] || themes['Czerwony'];
+  header.style.background = t.bg;
+  header.style.boxShadow = t.shadow;
+  header.style.color = t.text;
+  header.setAttribute('title', `Kolor liturgiczny dnia (${ev ? ev.date : today}): ${colorInfo.name}`);
+
+  const menuBtn = document.getElementById('btnHeaderMenu');
+  if (menuBtn) {
+    menuBtn.style.color = t.text;
+    menuBtn.style.background = t.btnBg;
+    menuBtn.style.borderColor = t.btnBorder;
+  }
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', t.meta);
+}
+
+applyLiturgicalHeaderTheme();
+
+
+// === MOJE ZAKŁADKI (Quick Links — localStorage: katechizm_quick_links_v1) ===
+const QL_STORAGE_KEY = 'katechizm_quick_links_v1';
+const QL_MAX_ITEMS = 4;
+
+// Zakładki na stałe przypięte i zablokowane na starcie (Codzienność i KKK)
+const QL_LOCKED_IDS = ['kkk', 'codziennosc'];
+
+const QL_CATALOG = [
+  { id: 'kkk',          icon: '📖', label: 'KKK',         title: 'Katechizm (KKK)',       sub: 'Zakładka stała (zablokowana na starcie)', locked: true },
+  { id: 'codziennosc',  icon: '🛡️', label: 'Codzienność', title: 'Codzienność',           sub: 'Zakładka stała (zablokowana na starcie)', locked: true },
+  { id: 'parafia',      icon: '⛪', label: 'Parafia',     title: 'Moja Parafia',          sub: 'Linki i ogłoszenia parafialne' },
+  { id: 'lit',          icon: '🗓️', label: 'Kalendarz',   title: 'Kalendarz liturgiczny', sub: 'Zakres 2025–2030' },
+  { id: 'modlitwy',     icon: '🙏', label: 'Modlitwy',    title: 'Modlitwy',              sub: 'Teksty modlitw i przykazań' },
+  { id: 'sakramenty',   icon: '✨', label: 'Sakramenty',  title: 'Sakramenty',            sub: 'Wszystkie 7 sakramentów' },
+  { id: 'bierzmowanie', icon: '🔥', label: 'Bierzmow.',   title: 'Bierzmowanie',          sub: 'Mapa, fiszki, quizy (124 pytania)' },
+  { id: 'eucharystia',  icon: '🍞', label: 'Eucharystia', title: 'Eucharystia',           sub: 'Pierwsza Komunia Święta' },
+  { id: 'pokuta',       icon: '🕊️', label: 'Pokuta',      title: 'Pokuta',                sub: 'Rachunek sumienia i spowiedź' },
+  { id: 'moja_droga',   icon: '🧭', label: 'Moja droga',  title: 'Moja droga',            sub: 'Twoje nawyki i rodzina' },
+  { id: 'drogi',        icon: '🛡️', label: 'Drogi',       title: 'Drogi',                 sub: 'Scenki i wybory codzienne' }
+];
+
+function isQuickLinkLocked(id) {
+  return QL_LOCKED_IDS.includes(id);
+}
+
+let qlPickerDraft = [];
+
+function getQuickLinks() {
+  try {
+    const raw = localStorage.getItem(QL_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter(id => !isQuickLinkLocked(id) && QL_CATALOG.some(item => item.id === id))
+      .slice(0, QL_MAX_ITEMS);
+  } catch (e) {
+    return [];
+  }
+}
+
+function setQuickLinks(ids) {
+  const clean = [];
+  (ids || []).forEach(id => {
+    if (isQuickLinkLocked(id)) return;
+    if (QL_CATALOG.some(item => item.id === id) && !clean.includes(id)) {
+      clean.push(id);
+    }
+  });
+  const limited = clean.slice(0, QL_MAX_ITEMS);
+  try {
+    localStorage.setItem(QL_STORAGE_KEY, JSON.stringify(limited));
+  } catch (e) {}
+  renderBottomNavWithQuickLinks();
+  renderQuickLinksSettingsList();
+}
+
+function openQuickLinkView(id) {
+  // Set active button highlight in bottom nav
+  const nav = document.getElementById('bottomNav');
+  if (nav) {
+    nav.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', b.dataset.ql === id);
+    });
+  }
+
+  // Switch panel without resetting active button inside showTab
+  const activatePanel = (panelName) => {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById('tab-' + panelName);
+    if (target) target.classList.add('active');
+    const statsWrap = document.getElementById('bierzmowanieStatsWrap');
+    if (statsWrap) statsWrap.classList.add('hidden');
+  };
+
+  if (id === 'parafia' || id === 'kkk' || id === 'lit' || id === 'modlitwy' || id === 'sakramenty') {
+    activatePanel('katechizm');
+    if (typeof openKKKPage === 'function') openKKKPage(id);
+  } else if (id === 'bierzmowanie' || id === 'eucharystia' || id === 'pokuta') {
+    activatePanel('katechizm');
+    if (typeof openKKKPage === 'function') openKKKPage('sakramenty');
+    if (typeof openSacrament === 'function') openSacrament(id);
+  } else if (id === 'moja_droga') {
+    activatePanel('codziennosc');
+    if (typeof mdOpen === 'function') mdOpen();
+  } else if (id === 'drogi') {
+    activatePanel('codziennosc');
+    if (typeof mdBackToDrogi === 'function') mdBackToDrogi();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderBottomNavWithQuickLinks() {
+  const nav = document.getElementById('bottomNav');
+  if (!nav) return;
+  const links = getQuickLinks();
+  const totalCols = 2 + links.length;
+  nav.style.gridTemplateColumns = `repeat(${totalCols}, 1fr)`;
+
+  const activeKkk = document.getElementById('tab-katechizm')?.classList.contains('active');
+  const activeCodz = document.getElementById('tab-codziennosc')?.classList.contains('active');
+  const currentActiveQl = nav.querySelector('button.active')?.dataset?.ql || '';
+
+  let html = `
+    <button type="button" data-tab="katechizm" class="${!currentActiveQl && activeKkk ? 'active' : ''}" onclick="showTab('katechizm')">
+      <span class="ico">📖</span><span class="lbl">KKK</span>
+    </button>
+    <button type="button" data-tab="codziennosc" class="${!currentActiveQl && activeCodz ? 'active' : ''}" onclick="showTab('codziennosc')">
+      <span class="ico">🛡️</span><span class="lbl">Codzienność</span>
+    </button>
+  `;
+
+  links.forEach(id => {
+    const item = QL_CATALOG.find(x => x.id === id);
+    if (!item) return;
+    const isAct = currentActiveQl === id ? 'active' : '';
+    html += `
+      <button type="button" class="ql-nav-btn ${isAct}" data-ql="${item.id}" onclick="openQuickLinkView('${item.id}')" title="${item.title}">
+        <span class="ico">${item.icon}</span><span class="lbl">${item.label}</span>
+      </button>
+    `;
+  });
+
+  nav.innerHTML = html;
+}
+
+function renderQuickLinksSettingsList() {
+  const listEl = document.getElementById('qlPinnedList');
+  const countEl = document.getElementById('qlCountBadge');
+  const addBtn = document.getElementById('btnOpenQlPicker');
+  if (!listEl) return;
+
+  const links = getQuickLinks();
+  if (countEl) countEl.textContent = `${links.length} / ${QL_MAX_ITEMS}`;
+  if (addBtn) {
+    addBtn.textContent = links.length >= QL_MAX_ITEMS ? '✎ Edytuj belki (limit 4/4)' : '+ Dodaj belkę';
+  }
+
+  if (!links.length) {
+    listEl.innerHTML = '<div class="ql-empty">Brak przypiętych zakładek. Kliknij „+ Dodaj belkę”, aby utworzyć dodatkowe zakładki.</div>';
+    return;
+  }
+
+  listEl.innerHTML = links.map((id, idx) => {
+    const item = QL_CATALOG.find(x => x.id === id);
+    if (!item) return '';
+    return `
+      <div class="ql-item">
+        <div class="ql-item-label">
+          <span>${item.icon}</span>
+          <span>${item.title}</span>
+        </div>
+        <div class="ql-item-actions">
+          <button type="button" class="ql-btn-sm" title="Przesuń w górę" onclick="moveQuickLink(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="ql-btn-sm" title="Przesuń w dół" onclick="moveQuickLink(${idx}, 1)" ${idx === links.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="ql-btn-sm del" title="Usuń" onclick="removeQuickLink('${item.id}')">✕</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function moveQuickLink(index, delta) {
+  const links = getQuickLinks();
+  const target = index + delta;
+  if (target < 0 || target >= links.length) return;
+  const tmp = links[index];
+  links[index] = links[target];
+  links[target] = tmp;
+  setQuickLinks(links);
+}
+
+function removeQuickLink(id) {
+  const links = getQuickLinks().filter(x => x !== id);
+  setQuickLinks(links);
+}
+
+function openQuickLinksPicker() {
+  qlPickerDraft = getQuickLinks().slice();
+  const mainView = document.getElementById('settingsMainView');
+  const pickerView = document.getElementById('settingsQlPickerView');
+  const msgEl = document.getElementById('qlPickerMsg');
+  if (msgEl) msgEl.textContent = '';
+  if (mainView) mainView.classList.add('hidden');
+  if (pickerView) pickerView.classList.remove('hidden');
+  renderQuickLinksPicker();
+}
+
+function closeQuickLinksPicker() {
+  const mainView = document.getElementById('settingsMainView');
+  const pickerView = document.getElementById('settingsQlPickerView');
+  if (pickerView) pickerView.classList.add('hidden');
+  if (mainView) mainView.classList.remove('hidden');
+  renderQuickLinksSettingsList();
+}
+
+function renderQuickLinksPicker() {
+  const grid = document.getElementById('qlPickerGrid');
+  const countEl = document.getElementById('qlPickerCount');
+  if (countEl) countEl.textContent = `${qlPickerDraft.length} / ${QL_MAX_ITEMS} wybrane`;
+  if (!grid) return;
+
+  grid.innerHTML = QL_CATALOG.map(item => {
+    const locked = isQuickLinkLocked(item.id);
+    const checked = locked || qlPickerDraft.includes(item.id);
+    const cls = locked ? 'ql-picker-item locked selected' : (checked ? 'ql-picker-item selected' : 'ql-picker-item');
+    const badge = locked ? '<span class="ql-badge-locked">🔒 Zablokowana</span>' : (checked ? '<span class="ql-badge-locked" style="background:var(--success-bg);color:var(--success)">✓ Wybrana</span>' : '');
+    return `
+      <label class="${cls}" onclick="toggleQuickLinkDraft(event, '${item.id}')">
+        <div class="ql-picker-info">
+          <span style="font-size:1.15rem">${item.icon}</span>
+          <div>
+            <div class="ql-picker-name">${item.title} ${badge}</div>
+            <div class="ql-picker-sub">${item.sub}</div>
+          </div>
+        </div>
+        <input type="checkbox" ${checked ? 'checked' : ''} ${locked ? 'disabled' : ''} tabindex="-1" readonly>
+      </label>
+    `;
+  }).join('');
+}
+
+function toggleQuickLinkDraft(e, id) {
+  e.preventDefault();
+  const msgEl = document.getElementById('qlPickerMsg');
+  if (msgEl) msgEl.textContent = '';
+
+  if (isQuickLinkLocked(id)) {
+    if (msgEl) msgEl.textContent = 'Ta zakładka (KKK / Codzienność) jest już na stałe zablokowana na dolnym pasku.';
+    return;
+  }
+
+  const idx = qlPickerDraft.indexOf(id);
+  if (idx >= 0) {
+    qlPickerDraft.splice(idx, 1);
+  } else {
+    if (qlPickerDraft.includes(id)) {
+      if (msgEl) msgEl.textContent = 'Ta zakładka jest już wybrana.';
+      return;
+    }
+    if (qlPickerDraft.length >= QL_MAX_ITEMS) {
+      if (msgEl) msgEl.textContent = `Możesz wybrać maksymalnie ${QL_MAX_ITEMS} belki.`;
+      return;
+    }
+    qlPickerDraft.push(id);
+  }
+  renderQuickLinksPicker();
+}
+
+function saveQuickLinksPicker() {
+  setQuickLinks(qlPickerDraft);
+  closeQuickLinksPicker();
+}
+
+// Hook into openAppSettings to always reset to main view and refresh list
+const _origOpenAppSettings = openAppSettings;
+openAppSettings = function() {
+  closeQuickLinksPicker();
+  _origOpenAppSettings();
+};
+
+// Initialize Quick Links on load
+renderBottomNavWithQuickLinks();
+renderQuickLinksSettingsList();
+
+
+// === STRONA PARAFII: DODAJ INFORMACJE (7 kroków + dodatkowa belka Informacje) ===
+const PARAFIA_INFO_KEY = 'katechizm_parafia_info_v1';
+let piCurrentStep = 1;
+const PI_STEP_TITLES = {
+  1: 'Krok 1 z 7: Dane podstawowe',
+  2: 'Krok 2 z 7: Msze św.',
+  3: 'Krok 3 z 7: Nabożeństwa',
+  4: 'Krok 4 z 7: Spowiedź',
+  5: 'Krok 5 z 7: Adoracja Najświętszego Sakramentu',
+  6: 'Krok 6 z 7: Kancelaria',
+  7: 'Krok 7 z 7: Inne'
+};
+
+function piLoadData() {
+  try {
+    const raw = localStorage.getItem(PARAFIA_INFO_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function piSaveData(data) {
+  localStorage.setItem(PARAFIA_INFO_KEY, JSON.stringify(data));
+}
+
+function piValidateEmail(email) {
+  if (!email) return true;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+}
+
+function piAddSimpleRow(containerId, placeholder, value = '') {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const row = document.createElement('div');
+  row.style.cssText = 'display:flex;gap:6px;align-items:center';
+  row.innerHTML = `<input type="text" class="pi-val" placeholder="${placeholder}" value="${escapeParafiaHtml(value)}" style="flex:1">
+    <button type="button" class="md-icon-btn" onclick="this.parentElement.remove()" title="Usuń">✕</button>`;
+  c.appendChild(row);
+}
+
+function piAddNabozenstwoRow(obj = {}) {
+  const c = document.getElementById('piNabozenstwaList');
+  if (!c) return;
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;gap:4px;border:1px solid var(--border);border-radius:10px;padding:8px;background:#fff';
+  row.innerHTML = `<div style="display:flex;gap:6px">
+      <input type="text" class="pi-nb-name" placeholder="Nazwa nabożeństwa" value="${escapeParafiaHtml(obj.nazwa || '')}" style="flex:1">
+      <button type="button" class="md-icon-btn" onclick="this.closest('div').parentElement.remove()">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <input type="text" class="pi-nb-day" placeholder="Dzień tygodnia" value="${escapeParafiaHtml(obj.dzien || '')}">
+      <input type="text" class="pi-nb-time" placeholder="Godzina XX:XX" value="${escapeParafiaHtml(obj.godzina || '')}">
+    </div>
+    <input type="text" class="pi-nb-cycle" placeholder="Cykliczność (np. każdy piątek)" value="${escapeParafiaHtml(obj.cykl || '')}">`;
+  c.appendChild(row);
+}
+
+function piAddScheduleRow(containerId, obj = {}) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;gap:4px;border:1px solid var(--border);border-radius:10px;padding:8px;background:#fff';
+  row.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center">
+      <input type="text" class="pi-sc-day" placeholder="Dzień tygodnia" value="${escapeParafiaHtml(obj.dzien || '')}">
+      <input type="text" class="pi-sc-time" placeholder="Godzina XX:XX" value="${escapeParafiaHtml(obj.godzina || '')}">
+      <button type="button" class="md-icon-btn" onclick="this.closest('div').parentElement.remove()">✕</button>
+    </div>
+    <input type="text" class="pi-sc-cycle" placeholder="Cykliczność (np. każdy piątek)" value="${escapeParafiaHtml(obj.cykl || '')}">`;
+  c.appendChild(row);
+}
+
+function piShowStep(step) {
+  piCurrentStep = Math.max(1, Math.min(7, step));
+  document.getElementById('piStepTitle').textContent = PI_STEP_TITLES[piCurrentStep];
+  for (let i = 1; i <= 7; i++) {
+    const el = document.getElementById('pi-step-' + i);
+    if (el) el.classList.toggle('hidden', i !== piCurrentStep);
+  }
+  document.getElementById('piBtnPrev').disabled = (piCurrentStep === 1);
+  document.getElementById('piBtnNext').textContent = (piCurrentStep === 7) ? 'Zapisz informacje' : 'Dalej →';
+}
+
+function piMoveStep(delta) {
+  if (delta > 0 && piCurrentStep === 1) {
+    const emailVal = document.getElementById('piEmail').value.trim();
+    const errEl = document.getElementById('piEmailErr');
+    if (!piValidateEmail(emailVal)) {
+      errEl.classList.remove('hidden');
+      return;
+    }
+    errEl.classList.add('hidden');
+  }
+  if (delta > 0 && piCurrentStep === 7) {
+    piSubmitWizard();
+    return;
+  }
+  piShowStep(piCurrentStep + delta);
+}
+
+function piCollectSimple(containerId) {
+  return [...document.querySelectorAll(`#${containerId} .pi-val`)]
+    .map(i => i.value.trim()).filter(Boolean);
+}
+
+function piCollectSchedule(containerId) {
+  return [...document.querySelectorAll(`#${containerId} > div`)].map(row => ({
+    dzien: row.querySelector('.pi-sc-day')?.value.trim() || '',
+    godzina: row.querySelector('.pi-sc-time')?.value.trim() || '',
+    cykl: row.querySelector('.pi-sc-cycle')?.value.trim() || ''
+  })).filter(x => x.dzien || x.godzina || x.cykl);
+}
+
+function openParafiaInfoWizard() {
+  const data = piLoadData() || {};
+  document.getElementById('piNazwa').value = data.nazwa || '';
+  document.getElementById('piAdres').value = data.adres || '';
+  document.getElementById('piNip').value = data.nip || '';
+  document.getElementById('piRegon').value = data.regon || '';
+  document.getElementById('piDyzur').value = data.dyzur || '';
+  document.getElementById('piEmail').value = data.email || '';
+  document.getElementById('piEmailErr').classList.add('hidden');
+  document.getElementById('piKonto').value = data.konto || '';
+  document.getElementById('piStronaUrl').value = data.stronaUrl || '';
+  document.getElementById('piOgloszeniaUrl').value = data.ogloszeniaUrl || '';
+  document.getElementById('piInne').value = data.inne || '';
+
+  ['piPhonesList','piMszeNiedzList','piMszePowList','piNabozenstwaList','piSpowiedzList','piAdoracjaList','piKancelariaList','piKancelariaPhonesList']
+    .forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+
+  (data.telefony?.length ? data.telefony : ['']).forEach(v => piAddSimpleRow('piPhonesList', 'tel. ...', v));
+  (data.mszeNiedz?.length ? data.mszeNiedz : ['']).forEach(v => piAddSimpleRow('piMszeNiedzList', 'np. 07:00, 08:30', v));
+  (data.mszePow?.length ? data.mszePow : ['']).forEach(v => piAddSimpleRow('piMszePowList', 'np. 18:00', v));
+  (data.nabozenstwa?.length ? data.nabozenstwa : [{}]).forEach(o => piAddNabozenstwoRow(o));
+  (data.spowiedz?.length ? data.spowiedz : [{}]).forEach(o => piAddScheduleRow('piSpowiedzList', o));
+  (data.adoracja?.length ? data.adoracja : [{}]).forEach(o => piAddScheduleRow('piAdoracjaList', o));
+  (data.kancelaria?.length ? data.kancelaria : [{}]).forEach(o => piAddScheduleRow('piKancelariaList', o));
+  (data.kancelariaTel?.length ? data.kancelariaTel : ['']).forEach(v => piAddSimpleRow('piKancelariaPhonesList', 'tel. ...', v));
+
+  document.getElementById('parafiaInfoWizard').classList.remove('hidden');
+  document.getElementById('btnOpenParafiaInfo').classList.add('hidden');
+  piShowStep(1);
+}
+
+function closeParafiaInfoWizard() {
+  document.getElementById('parafiaInfoWizard').classList.add('hidden');
+  document.getElementById('btnOpenParafiaInfo').classList.remove('hidden');
+}
+
+function piSubmitWizard() {
+  const nabozenstwa = [...document.querySelectorAll('#piNabozenstwaList > div')].map(row => ({
+    nazwa: row.querySelector('.pi-nb-name')?.value.trim() || '',
+    dzien: row.querySelector('.pi-nb-day')?.value.trim() || '',
+    godzina: row.querySelector('.pi-nb-time')?.value.trim() || '',
+    cykl: row.querySelector('.pi-nb-cycle')?.value.trim() || ''
+  })).filter(x => x.nazwa || x.dzien || x.godzina || x.cykl);
+
+  const data = {
+    nazwa: document.getElementById('piNazwa').value.trim(),
+    adres: document.getElementById('piAdres').value.trim(),
+    nip: document.getElementById('piNip').value.trim(),
+    regon: document.getElementById('piRegon').value.trim(),
+    telefony: piCollectSimple('piPhonesList'),
+    dyzur: document.getElementById('piDyzur').value.trim(),
+    email: document.getElementById('piEmail').value.trim(),
+    konto: document.getElementById('piKonto').value.trim(),
+    stronaUrl: document.getElementById('piStronaUrl').value.trim(),
+    ogloszeniaUrl: document.getElementById('piOgloszeniaUrl').value.trim(),
+    mszeNiedz: piCollectSimple('piMszeNiedzList'),
+    mszePow: piCollectSimple('piMszePowList'),
+    nabozenstwa,
+    spowiedz: piCollectSchedule('piSpowiedzList'),
+    adoracja: piCollectSchedule('piAdoracjaList'),
+    kancelaria: piCollectSchedule('piKancelariaList'),
+    kancelariaTel: piCollectSimple('piKancelariaPhonesList'),
+    inne: document.getElementById('piInne').value.trim()
+  };
+
+  piSaveData(data);
+  closeParafiaInfoWizard();
+  renderParafiaInfoBar();
+}
+
+function toggleParafiaInfoBar() {
+  const body = document.getElementById('parafiaInfoBarBody');
+  const ar = document.getElementById('parafiaInfoBarArrow');
+  if (!body) return;
+  const show = body.classList.contains('hidden');
+  body.classList.toggle('hidden', !show);
+  if (ar) ar.textContent = show ? '▲' : '▼';
+}
+
+function deleteParafiaInfo() {
+  if (!confirm('Czy na pewno chcesz usunąć zapisane informacje o parafii?')) return;
+  localStorage.removeItem(PARAFIA_INFO_KEY);
+  renderParafiaInfoBar();
+}
+
+function renderParafiaInfoBar() {
+  const bar = document.getElementById('parafiaInfoBar');
+  const body = document.getElementById('parafiaInfoBarBody');
+  const sub = document.getElementById('parafiaInfoBarSub');
+  const data = piLoadData();
+  if (!bar || !body) return;
+  if (!data) {
+    bar.classList.add('hidden');
+    return;
+  }
+  bar.classList.remove('hidden');
+  if (sub) sub.textContent = data.nazwa ? data.nazwa : 'Zapisane informacje o parafii';
+
+  const fmtSched = arr => (arr || []).map(x => `${escapeParafiaHtml(x.dzien)} ${escapeParafiaHtml(x.godzina)}${x.cykl ? ' (' + escapeParafiaHtml(x.cykl) + ')' : ''}`).join('<br>');
+  const parts = [];
+  if (data.nazwa) parts.push(`<div><strong>Parafia:</strong> ${escapeParafiaHtml(data.nazwa)}</div>`);
+  if (data.adres) parts.push(`<div><strong>Adres:</strong> ${escapeParafiaHtml(data.adres)}</div>`);
+  if (data.nip || data.regon) parts.push(`<div><strong>NIP:</strong> ${escapeParafiaHtml(data.nip || '—')} • <strong>REGON:</strong> ${escapeParafiaHtml(data.regon || '—')}</div>`);
+  if (data.telefony?.length) parts.push(`<div><strong>Telefony:</strong> ${data.telefony.map(escapeParafiaHtml).join(', ')}</div>`);
+  if (data.dyzur) parts.push(`<div><strong>Dyżur tel.:</strong> ${escapeParafiaHtml(data.dyzur)}</div>`);
+  if (data.email) parts.push(`<div><strong>E-mail:</strong> ${escapeParafiaHtml(data.email)}</div>`);
+  if (data.konto) parts.push(`<div><strong>Konto bankowe:</strong> ${escapeParafiaHtml(data.konto)}</div>`);
+  if (data.stronaUrl) parts.push(`<div><strong>Strona:</strong> <a href="${escapeParafiaHtml(normalizeParafiaUrl(data.stronaUrl))}" target="_blank">${escapeParafiaHtml(data.stronaUrl)}</a></div>`);
+  if (data.ogloszeniaUrl) parts.push(`<div><strong>Ogłoszenia:</strong> <a href="${escapeParafiaHtml(normalizeParafiaUrl(data.ogloszeniaUrl))}" target="_blank">${escapeParafiaHtml(data.ogloszeniaUrl)}</a></div>`);
+  if (data.mszeNiedz?.length || data.mszePow?.length) {
+    parts.push(`<div style="margin-top:8px"><strong>Msze św.:</strong><br>Niedziela: ${data.mszeNiedz.map(escapeParafiaHtml).join(', ') || '—'}<br>Dni powszednie: ${data.mszePow.map(escapeParafiaHtml).join(', ') || '—'}</div>`);
+  }
+  if (data.nabozenstwa?.length) {
+    parts.push(`<div style="margin-top:8px"><strong>Nabożeństwa:</strong><br>${data.nabozenstwa.map(n => `${escapeParafiaHtml(n.nazwa)}: ${escapeParafiaHtml(n.dzien)} ${escapeParafiaHtml(n.godzina)}${n.cykl ? ' (' + escapeParafiaHtml(n.cykl) + ')' : ''}`).join('<br>')}</div>`);
+  }
+  if (data.spowiedz?.length) parts.push(`<div style="margin-top:8px"><strong>Spowiedź:</strong><br>${fmtSched(data.spowiedz)}</div>`);
+  if (data.adoracja?.length) parts.push(`<div style="margin-top:8px"><strong>Adoracja Najświętszego Sakramentu:</strong><br>${fmtSched(data.adoracja)}</div>`);
+  if (data.kancelaria?.length || data.kancelariaTel?.length) {
+    parts.push(`<div style="margin-top:8px"><strong>Kancelaria:</strong><br>${fmtSched(data.kancelaria)}${data.kancelariaTel?.length ? '<br>Tel.: ' + data.kancelariaTel.map(escapeParafiaHtml).join(', ') : ''}</div>`);
+  }
+  if (data.inne) parts.push(`<div style="margin-top:8px"><strong>Inne:</strong><br>${escapeParafiaHtml(data.inne).replace(/\n/g, '<br>')}</div>`);
+
+  body.innerHTML = parts.join('');
+}
+
+renderParafiaInfoBar();
 
 </script>
 
