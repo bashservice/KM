@@ -1529,14 +1529,7 @@
           <!-- Przycisk uruchamiający 8-krokowy arkusz -->
           <button type="button" class="btn btn-secondary" style="min-height:40px;font-size:0.86rem;margin-bottom:8px" id="btnOpenParafiaInfo" onclick="openParafiaInfoWizard()">+ Dodaj informacje</button>
 
-          <!-- Import / Eksport danych parafii + linków -->
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
-            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="exportParafiaAllJSON()">⬇ Eksport JSON</button>
-            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="exportParafiaAllCSV()">⬇ Eksport CSV</button>
-            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="triggerParafiaImport('json')">⬆ Import JSON</button>
-            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="triggerParafiaImport('csv')">⬆ Import CSV</button>
-          </div>
-          <input type="file" id="parafiaImportInput" accept=".json,.csv" class="hidden" onchange="handleParafiaImportFile(event)">
+          
 
           <!-- 8-krokowy arkusz informacji o parafii -->
           <div id="parafiaInfoWizard" class="parafia-form hidden" style="margin-bottom:12px">
@@ -1743,7 +1736,16 @@ ul. Wrocławska  1, 3, 5, 7, 7A, 8A, 10, 10A, 10B, 10C, 10D, 10E, 10F, 10G
               <button type="button" class="btn btn-outline" style="min-height:38px;font-size:0.84rem" onclick="cancelParafiaForm()">Anuluj</button>
               <button type="button" class="btn btn-primary" style="min-height:38px;font-size:0.84rem" onclick="saveParafiaLink()">Zatwierdź</button>
             </div>
+
           </div>
+                  <!-- Import / Eksport danych parafii + linków (kompaktowe ikony ze strzałkami) -->
+        <div id="parafiaIOBar" role="group" aria-label="Import i eksport danych parafii" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px">
+          <button type="button" class="md-icon-btn" style="width:auto;padding:0 9px;gap:4px;display:inline-flex;align-items:center;font-size:0.78rem" onclick="exportParafiaAllJSON()" title="Eksport JSON" aria-label="Eksport JSON"><span>↗</span><span>JSON</span></button>
+          <button type="button" class="md-icon-btn" style="width:auto;padding:0 9px;gap:4px;display:inline-flex;align-items:center;font-size:0.78rem" onclick="exportParafiaAllCSV()" title="Eksport CSV" aria-label="Eksport CSV"><span>↗</span><span>CSV</span></button>
+          <button type="button" class="md-icon-btn" style="width:auto;padding:0 9px;gap:4px;display:inline-flex;align-items:center;font-size:0.78rem" onclick="triggerParafiaImport('json')" title="Import JSON" aria-label="Import JSON"><span>↙</span><span>JSON</span></button>
+          <button type="button" class="md-icon-btn" style="width:auto;padding:0 9px;gap:4px;display:inline-flex;align-items:center;font-size:0.78rem" onclick="triggerParafiaImport('csv')" title="Import CSV" aria-label="Import CSV"><span>↙</span><span>CSV</span></button>
+        </div>
+        <input type="file" id="parafiaImportInput" accept=".json,.csv" class="hidden" onchange="handleParafiaImportFile(event)">
         </div>
 
         <div id="kkk-page-kkk" class="hidden">
