@@ -1348,11 +1348,11 @@
         <div class="about-accordion-body" id="aboutSectionBody">
           <div class="about-meta-row">
             <span style="color:var(--muted)">Wersja</span>
-            <strong id="appVersionVal">v21 (katechizm_mobilny_v21.html)</strong>
+            <strong id="appVersionVal">v21.2-patch (katechizm_mobilny_v21_2_fixed.html)</strong>
           </div>
           <div class="about-meta-row">
             <span style="color:var(--muted)">Data aktualizacji</span>
-            <strong id="appUpdatedVal">2026-12-21</strong>
+            <strong id="appUpdatedVal">2026-12-22</strong>
           </div>
 
         </div>
@@ -6897,8 +6897,8 @@ mdUpdateTile();
 
 // === MENU ⋮, USTAWIENIA APLIKACJI I POBIERANIE PLIKU HTML ===
 const APP_META = {
-  version: 'v21 (katechizm_mobilny_v21.html)',
-  updatedAt: '2026-12-21',
+  version: 'v21.2-patch (katechizm_mobilny_v21_2_fixed.html)',
+  updatedAt: '2026-12-22',
   changelog: [
     'v21: Dodano funkcję „Dodaj informacje” na stronie Parafii (7-krokowy arkusz z walidacją e-mail, polami dynamicznymi + oraz dodatkową belką Informacje).'
   ]
@@ -8450,6 +8450,207 @@ function mdNotifyHabitStatus(opts) {
     bindImportInput();
   }
 })();
+
+// === KROK 1: Naprawa importu JSON / CSV dla sekcji Informacje o parafii ===
+let _parafiaImportMode = 'json';
+
+function triggerParafiaImport(mode) {
+  _parafiaImportMode = (mode === 'csv') ? 'csv' : 'json';
+  const inp = document.getElementById('parafiaImportInput');
+  if (!inp) return;
+  inp.accept = _parafiaImportMode === 'csv' ? '.csv,text/csv' : '.json,application/json';
+  inp.value = '';
+  inp.click();
+}
+
+function _parseCsvLine(line, delim) {
+  const res = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delim && !inQuotes) {
+      res.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  res.push(cur);
+  return res;
+}
+
+function _parseCsvRows(text) {
+  const clean = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  const lines = clean.split('\n').filter(l => l.trim().length > 0);
+  if (!lines.length) return [];
+  const first = lines[0];
+  const delim = (first.split(';').length >= first.split(',').length) ? ';' : ',';
+  return lines.map(l => _parseCsvLine(l, delim));
+}
+
+function _applyParafiaImportedData(payload) {
+  if (!payload || typeof payload !== 'object') throw new Error('Niepoprawny format danych.');
+  const info = payload.info || payload.parafiaInfo || null;
+  const links = Array.isArray(payload.links) ? payload.links : (Array.isArray(payload.parafiaLinks) ? payload.parafiaLinks : null);
+
+  if (info && typeof info === 'object') {
+    try { localStorage.setItem('parafia_info_v1', JSON.stringify(info)); } catch (e) {}
+    window.__parafiaInfo = info;
+    const bar = document.getElementById('parafiaInfoBar');
+    const sub = document.getElementById('parafiaInfoBarSub');
+    const body = document.getElementById('parafiaInfoBarBody');
+    if (bar) bar.classList.remove('hidden');
+    if (sub && info.nazwa) sub.textContent = info.nazwa;
+    if (body) {
+      const parts = [];
+      if (info.nazwa) parts.push('Nazwa: ' + info.nazwa);
+      if (info.adres) parts.push('Adres: ' + info.adres);
+      if (info.email) parts.push('E-mail: ' + info.email);
+      if (info.konto) parts.push('Konto: ' + info.konto);
+      if (info.inne) parts.push('Inne: ' + info.inne);
+      body.textContent = parts.join('\n');
+    }
+    if (typeof renderParafiaInfoBar === 'function') {
+      try { renderParafiaInfoBar(); } catch (e) {}
+    }
+  }
+
+  if (links) {
+    try { localStorage.setItem('parafia_links_v1', JSON.stringify(links)); } catch (e) {}
+    window.__parafiaLinks = links;
+    const listEl = document.getElementById('parafiaList');
+    const subEl = document.getElementById('parafiaSub');
+    if (subEl) subEl.textContent = `Zapisane linki: ${links.length} • kliknięcie otwiera stronę poza aplikacją`;
+    if (listEl && typeof renderParafiaLinks === 'function') {
+      try { renderParafiaLinks(); } catch (e) {}
+    } else if (listEl && links.length) {
+      listEl.innerHTML = links.map((it, idx) => {
+        const name = String(it.name || it.title || ('Link ' + (idx + 1))).replace(/</g, '&lt;');
+        const url = String(it.url || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+        const desc = String(it.desc || it.description || '').replace(/</g, '&lt;');
+        return `<div class="parafia-item"><div class="parafia-item-top"><button type="button" class="parafia-link-btn" onclick="openParafiaExternal('${url}')"><span>🔗</span><span>${name}</span></button></div>${desc ? `<div class="parafia-desc-box">${desc}</div>` : ''}</div>`;
+      }).join('');
+    }
+  }
+}
+
+function handleParafiaImportFile(event) {
+  const file = event && event.target && event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const raw = String((e && e.target && e.target.result) || '');
+    const isCsv = _parafiaImportMode === 'csv' || file.name.toLowerCase().endsWith('.csv');
+    try {
+      if (isCsv) {
+        const rows = _parseCsvRows(raw);
+        if (!rows.length) throw new Error('Plik CSV jest pusty.');
+        const headers = rows[0].map(h => h.trim().toLowerCase());
+        const links = [];
+        const info = {};
+        for (let i = 1; i < rows.length; i++) {
+          const row = rows[i];
+          const rec = {};
+          headers.forEach((h, idx) => { rec[h] = (row[idx] || '').trim(); });
+          const type = (rec.type || rec.typ || '').toLowerCase();
+          if (type === 'info' || rec.field || rec.pole) {
+            const key = rec.field || rec.pole || rec.key;
+            if (key) info[key] = rec.value || rec.wartosc || '';
+          } else if (rec.url || rec.name || rec.nazwa || rec.title) {
+            links.push({
+              id: rec.id || ('p_imp_' + i),
+              name: rec.name || rec.nazwa || rec.title || ('Link ' + i),
+              url: rec.url || '',
+              desc: rec.desc || rec.opis || ''
+            });
+          }
+        }
+        _applyParafiaImportedData({
+          info: Object.keys(info).length ? info : null,
+          links: links
+        });
+        alert('Zaimportowano dane CSV (' + links.length + ' linków).');
+      } else {
+        const parsed = JSON.parse(raw);
+        _applyParafiaImportedData(parsed);
+        alert('Zaimportowano dane JSON.');
+      }
+    } catch (err) {
+      alert('Błąd importu: ' + (err && err.message ? err.message : 'niepoprawny plik'));
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+
+// === KROK 2: Eksport JSON / CSV dla sekcji Informacje o parafii ===
+function _getParafiaSnapshot() {
+  let info = window.__parafiaInfo || null;
+  let links = window.__parafiaLinks || null;
+  if (!info) {
+    try { info = JSON.parse(localStorage.getItem('parafia_info_v1') || 'null'); } catch (e) {}
+  }
+  if (!links) {
+    try { links = JSON.parse(localStorage.getItem('parafia_links_v1') || 'null'); } catch (e) {}
+  }
+  if (!Array.isArray(links)) {
+    links = Array.from(document.querySelectorAll('#parafiaList .parafia-item')).map((el, i) => {
+      const btn = el.querySelector('.parafia-link-btn');
+      const spans = btn ? btn.querySelectorAll('span') : [];
+      const name = spans.length > 1 ? spans[1].textContent.trim() : ('Link ' + (i + 1));
+      const urlEl = el.querySelector('.parafia-url-txt');
+      const url = urlEl ? urlEl.textContent.trim() : '';
+      const descNodes = el.querySelectorAll('.parafia-desc-box > div');
+      const desc = descNodes.length > 1 ? descNodes[1].textContent.trim() : '';
+      return { id: 'p_dom_' + i, name, url, desc };
+    });
+  }
+  return { exportedAt: new Date().toISOString(), info: info || {}, links };
+}
+
+function _downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportParafiaAllJSON() {
+  const snap = _getParafiaSnapshot();
+  _downloadBlob(JSON.stringify(snap, null, 2), 'moja-parafia.json', 'application/json;charset=utf-8');
+}
+
+function _csvEsc(v) {
+  const s = String(v == null ? '' : v).replace(/"/g, '""');
+  return '"' + s + '"';
+}
+
+function exportParafiaAllCSV() {
+  const snap = _getParafiaSnapshot();
+  const rows = [['type', 'field', 'name', 'url', 'desc']];
+  if (snap.info && typeof snap.info === 'object') {
+    Object.keys(snap.info).forEach(k => {
+      rows.push(['info', k, '', '', snap.info[k]]);
+    });
+  }
+  (snap.links || []).forEach(l => {
+    rows.push(['link', '', l.name || '', l.url || '', l.desc || '']);
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(_csvEsc).join(';')).join('\r\n');
+  _downloadBlob(csv, 'moja-parafia.csv', 'text/csv;charset=utf-8');
+}
+
 </script>
 
 </body></html>
