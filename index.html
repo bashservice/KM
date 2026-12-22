@@ -1291,6 +1291,34 @@
     border-radius: 99px;
     margin-left: 6px;
   }
+
+/* === Poprawka: trwałe powiadomienia "Mojej drogi" z linkiem do modlitwy === */
+.md-toast--sticky {
+  align-items: flex-start;
+  gap: 12px;
+}
+.md-toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.md-toast-link {
+  background: var(--gold-light);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.md-toast-close {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.35) !important;
+  padding: 5px 8px !important;
+}
 </style>
 </head>
 <body>
@@ -1756,13 +1784,22 @@
             </div>
           </div>
 
-          <!-- Przycisk uruchamiający 7-krokowy arkusz -->
+          <!-- Przycisk uruchamiający 8-krokowy arkusz -->
           <button type="button" class="btn btn-secondary" style="min-height:40px;font-size:0.86rem;margin-bottom:8px" id="btnOpenParafiaInfo" onclick="openParafiaInfoWizard()">+ Dodaj informacje</button>
 
-          <!-- 7-krokowy arkusz informacji o parafii -->
+          <!-- Import / Eksport danych parafii + linków -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="exportParafiaAllJSON()">⬇ Eksport JSON</button>
+            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="exportParafiaAllCSV()">⬇ Eksport CSV</button>
+            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="triggerParafiaImport('json')">⬆ Import JSON</button>
+            <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.8rem" onclick="triggerParafiaImport('csv')">⬆ Import CSV</button>
+          </div>
+          <input type="file" id="parafiaImportInput" accept=".json,.csv" class="hidden" onchange="handleParafiaImportFile(event)">
+
+          <!-- 8-krokowy arkusz informacji o parafii -->
           <div id="parafiaInfoWizard" class="parafia-form hidden" style="margin-bottom:12px">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="color:var(--primary)" id="piStepTitle">Krok 1 z 7: Dane podstawowe</strong>
+              <strong style="color:var(--primary)" id="piStepTitle">Krok 1 z 8: Dane podstawowe</strong>
               <button type="button" class="md-icon-btn" onclick="closeParafiaInfoWizard()">✕</button>
             </div>
 
@@ -1833,8 +1870,15 @@
               </div>
             </div>
 
-            <!-- Krok 7: Inne -->
+            <!-- Krok 7: Duszpasterze -->
             <div id="pi-step-7" class="pi-step hidden" style="display:grid;gap:8px">
+              <label style="font-size:0.78rem;font-weight:700;color:var(--muted)">Duszpasterze parafii</label>
+              <div id="piDuszpasterzeList" style="display:grid;gap:8px"></div>
+              <button type="button" class="btn btn-outline" style="min-height:34px;font-size:0.8rem" onclick="piAddDuszpasterzRow()">+ Dodaj duszpasterza</button>
+            </div>
+
+            <!-- Krok 8: Inne -->
+            <div id="pi-step-8" class="pi-step hidden" style="display:grid;gap:8px">
               <textarea id="piInne" placeholder="Dodatkowe informacje o parafii..." style="min-height:110px"></textarea>
             </div>
 
@@ -7768,13 +7812,14 @@ renderQuickLinksSettingsList();
 const PARAFIA_INFO_KEY = 'katechizm_parafia_info_v1';
 let piCurrentStep = 1;
 const PI_STEP_TITLES = {
-  1: 'Krok 1 z 7: Dane podstawowe',
-  2: 'Krok 2 z 7: Msze św.',
-  3: 'Krok 3 z 7: Nabożeństwa',
-  4: 'Krok 4 z 7: Spowiedź',
-  5: 'Krok 5 z 7: Adoracja Najświętszego Sakramentu',
-  6: 'Krok 6 z 7: Kancelaria',
-  7: 'Krok 7 z 7: Inne'
+  1: 'Krok 1 z 8: Dane podstawowe',
+  2: 'Krok 2 z 8: Msze św.',
+  3: 'Krok 3 z 8: Nabożeństwa',
+  4: 'Krok 4 z 8: Spowiedź',
+  5: 'Krok 5 z 8: Adoracja Najświętszego Sakramentu',
+  6: 'Krok 6 z 8: Kancelaria',
+  7: 'Krok 7 z 8: Duszpasterze',
+  8: 'Krok 8 z 8: Inne'
 };
 
 function piLoadData() {
@@ -7834,15 +7879,47 @@ function piAddScheduleRow(containerId, obj = {}) {
   c.appendChild(row);
 }
 
+function piAddDuszpasterzRow(obj = {}) {
+  const c = document.getElementById('piDuszpasterzeList');
+  if (!c) return;
+  const row = document.createElement('div');
+  row.style.cssText = 'display:grid;gap:6px;border:1px solid var(--border);border-radius:10px;padding:8px;background:#fff';
+  row.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <strong style="font-size:0.78rem;color:var(--primary)">Duszpasterz</strong>
+      <button type="button" class="md-icon-btn" onclick="this.closest('div').parentElement.remove()">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <input type="text" class="pi-dp-imie" placeholder="Imię" value="${escapeParafiaHtml(obj.imie || '')}">
+      <input type="text" class="pi-dp-nazwisko" placeholder="Nazwisko" value="${escapeParafiaHtml(obj.nazwisko || '')}">
+    </div>
+    <input type="text" class="pi-dp-stanowisko" placeholder="Stanowisko (np. Proboszcz, Wikariusz)" value="${escapeParafiaHtml(obj.stanowisko || '')}">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <input type="text" class="pi-dp-tel" placeholder="Telefon" value="${escapeParafiaHtml(obj.tel || '')}">
+      <input type="text" class="pi-dp-email" placeholder="E-mail" value="${escapeParafiaHtml(obj.email || '')}">
+    </div>`;
+  c.appendChild(row);
+}
+
+function piCollectDuszpasterze() {
+  return [...document.querySelectorAll('#piDuszpasterzeList > div')].map(row => ({
+    imie: row.querySelector('.pi-dp-imie')?.value.trim() || '',
+    nazwisko: row.querySelector('.pi-dp-nazwisko')?.value.trim() || '',
+    stanowisko: row.querySelector('.pi-dp-stanowisko')?.value.trim() || '',
+    tel: row.querySelector('.pi-dp-tel')?.value.trim() || '',
+    email: row.querySelector('.pi-dp-email')?.value.trim() || ''
+  })).filter(x => x.imie || x.nazwisko || x.stanowisko || x.tel || x.email);
+}
+
 function piShowStep(step) {
-  piCurrentStep = Math.max(1, Math.min(7, step));
+  piCurrentStep = Math.max(1, Math.min(8, step));
   document.getElementById('piStepTitle').textContent = PI_STEP_TITLES[piCurrentStep];
-  for (let i = 1; i <= 7; i++) {
+  for (let i = 1; i <= 8; i++) {
     const el = document.getElementById('pi-step-' + i);
     if (el) el.classList.toggle('hidden', i !== piCurrentStep);
   }
   document.getElementById('piBtnPrev').disabled = (piCurrentStep === 1);
-  document.getElementById('piBtnNext').textContent = (piCurrentStep === 7) ? 'Zapisz informacje' : 'Dalej →';
+  document.getElementById('piBtnNext').textContent = (piCurrentStep === 8) ? 'Zapisz informacje' : 'Dalej →';
 }
 
 function piMoveStep(delta) {
@@ -7855,7 +7932,7 @@ function piMoveStep(delta) {
     }
     errEl.classList.add('hidden');
   }
-  if (delta > 0 && piCurrentStep === 7) {
+  if (delta > 0 && piCurrentStep === 8) {
     piSubmitWizard();
     return;
   }
@@ -7889,7 +7966,7 @@ function openParafiaInfoWizard() {
   document.getElementById('piOgloszeniaUrl').value = data.ogloszeniaUrl || '';
   document.getElementById('piInne').value = data.inne || '';
 
-  ['piPhonesList','piMszeNiedzList','piMszePowList','piNabozenstwaList','piSpowiedzList','piAdoracjaList','piKancelariaList','piKancelariaPhonesList']
+  ['piPhonesList','piMszeNiedzList','piMszePowList','piNabozenstwaList','piSpowiedzList','piAdoracjaList','piKancelariaList','piKancelariaPhonesList','piDuszpasterzeList']
     .forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
 
   (data.telefony?.length ? data.telefony : ['']).forEach(v => piAddSimpleRow('piPhonesList', 'tel. ...', v));
@@ -7900,6 +7977,7 @@ function openParafiaInfoWizard() {
   (data.adoracja?.length ? data.adoracja : [{}]).forEach(o => piAddScheduleRow('piAdoracjaList', o));
   (data.kancelaria?.length ? data.kancelaria : [{}]).forEach(o => piAddScheduleRow('piKancelariaList', o));
   (data.kancelariaTel?.length ? data.kancelariaTel : ['']).forEach(v => piAddSimpleRow('piKancelariaPhonesList', 'tel. ...', v));
+  (data.duszpasterze?.length ? data.duszpasterze : [{}]).forEach(o => piAddDuszpasterzRow(o));
 
   document.getElementById('parafiaInfoWizard').classList.remove('hidden');
   document.getElementById('btnOpenParafiaInfo').classList.add('hidden');
@@ -7937,12 +8015,155 @@ function piSubmitWizard() {
     adoracja: piCollectSchedule('piAdoracjaList'),
     kancelaria: piCollectSchedule('piKancelariaList'),
     kancelariaTel: piCollectSimple('piKancelariaPhonesList'),
+    duszpasterze: piCollectDuszpasterze(),
     inne: document.getElementById('piInne').value.trim()
   };
 
   piSaveData(data);
   closeParafiaInfoWizard();
   renderParafiaInfoBar();
+
+// === IMPORT / EKSPORT JSON I CSV (Informacje o parafii + Duszpasterze + Linki) ===
+let parafiaImportMode = 'json';
+
+function getParafiaLinksSafe() {
+  try {
+    if (typeof parafiaLoadLinks === 'function') return parafiaLoadLinks() || [];
+    const raw = localStorage.getItem('katechizm_parafia_links_v1');
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+
+function setParafiaLinksSafe(links) {
+  if (typeof parafiaSaveLinks === 'function') {
+    parafiaSaveLinks(links);
+  } else {
+    localStorage.setItem('katechizm_parafia_links_v1', JSON.stringify(links));
+  }
+  if (typeof renderParafiaLinks === 'function') renderParafiaLinks();
+}
+
+function downloadBlobFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function csvEscape(v) {
+  const s = String(v ?? '');
+  return (s.includes(';') || s.includes('"') || s.includes('\n'))
+    ? '"' + s.replace(/"/g, '""') + '"'
+    : s;
+}
+
+function exportParafiaAllJSON() {
+  const payload = {
+    version: 1,
+    info: piLoadData() || {},
+    links: getParafiaLinksSafe()
+  };
+  downloadBlobFile(JSON.stringify(payload, null, 2), 'parafia_dane.json', 'application/json;charset=utf-8');
+}
+
+function exportParafiaAllCSV() {
+  const info = piLoadData() || {};
+  const links = getParafiaLinksSafe();
+  const rows = [['sekcja', 'pole_lub_nazwa', 'wartosc1', 'wartosc2', 'wartosc3', 'wartosc4', 'wartosc5']];
+
+  ['nazwa','adres','nip','regon','dyzur','email','konto','stronaUrl','ogloszeniaUrl','inne'].forEach(k => {
+    if (info[k]) rows.push(['info', k, info[k], '', '', '', '']);
+  });
+  (info.telefony || []).forEach(v => rows.push(['telefon', 'tel', v, '', '', '', '']));
+  (info.mszeNiedz || []).forEach(v => rows.push(['msza_niedz', 'godz', v, '', '', '', '']));
+  (info.mszePow || []).forEach(v => rows.push(['msza_pow', 'godz', v, '', '', '', '']));
+  (info.nabozenstwa || []).forEach(x => rows.push(['nabozenstwo', x.nazwa || '', x.dzien || '', x.godzina || '', x.cykl || '', '', '']));
+  (info.spowiedz || []).forEach(x => rows.push(['spowiedz', '', x.dzien || '', x.godzina || '', x.cykl || '', '', '']));
+  (info.adoracja || []).forEach(x => rows.push(['adoracja', '', x.dzien || '', x.godzina || '', x.cykl || '', '', '']));
+  (info.kancelaria || []).forEach(x => rows.push(['kancelaria', '', x.dzien || '', x.godzina || '', x.cykl || '', '', '']));
+  (info.kancelariaTel || []).forEach(v => rows.push(['kancelaria_tel', 'tel', v, '', '', '', '']));
+  (info.duszpasterze || []).forEach(d => rows.push(['duszpasterz', d.imie || '', d.nazwisko || '', d.stanowisko || '', d.tel || '', d.email || '', '']));
+  links.forEach(l => rows.push(['link', l.name || '', l.url || '', l.desc || '', '', '', '']));
+
+  const csv = '\uFEFF' + rows.map(r => r.map(csvEscape).join(';')).join('\r\n');
+  downloadBlobFile(csv, 'parafia_dane.csv', 'text/csv;charset=utf-8');
+}
+
+function triggerParafiaImport(mode) {
+  parafiaImportMode = mode;
+  const inp = document.getElementById('parafiaImportInput');
+  if (!inp) return;
+  inp.value = '';
+  inp.accept = mode === 'csv' ? '.csv' : '.json';
+  inp.click();
+}
+
+function parseCsvLine(line, sep = ';') {
+  const out = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQ) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else cur += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === sep) { out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+
+function handleParafiaImportFile(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const text = String(reader.result || '').replace(/^\uFEFF/, '');
+      if (parafiaImportMode === 'json' || file.name.toLowerCase().endsWith('.json')) {
+        const obj = JSON.parse(text);
+        if (obj.info && typeof obj.info === 'object') piSaveData(obj.info);
+        if (Array.isArray(obj.links)) setParafiaLinksSafe(obj.links);
+      } else {
+        const lines = text.split(/\r?\n/).filter(l => l.trim());
+        const sep = (lines[0] || '').includes(';') ? ';' : ',';
+        const info = { telefony: [], mszeNiedz: [], mszePow: [], nabozenstwa: [], spowiedz: [], adoracja: [], kancelaria: [], kancelariaTel: [], duszpasterze: [] };
+        const links = [];
+        lines.slice(1).forEach(line => {
+          const [sec, p, v1, v2, v3, v4] = parseCsvLine(line, sep);
+          if (sec === 'info' && p) info[p] = v1 || '';
+          else if (sec === 'telefon' && v1) info.telefony.push(v1);
+          else if (sec === 'msza_niedz' && v1) info.mszeNiedz.push(v1);
+          else if (sec === 'msza_pow' && v1) info.mszePow.push(v1);
+          else if (sec === 'nabozenstwo') info.nabozenstwa.push({ nazwa: p || '', dzien: v1 || '', godzina: v2 || '', cykl: v3 || '' });
+          else if (sec === 'spowiedz') info.spowiedz.push({ dzien: v1 || '', godzina: v2 || '', cykl: v3 || '' });
+          else if (sec === 'adoracja') info.adoracja.push({ dzien: v1 || '', godzina: v2 || '', cykl: v3 || '' });
+          else if (sec === 'kancelaria') info.kancelaria.push({ dzien: v1 || '', godzina: v2 || '', cykl: v3 || '' });
+          else if (sec === 'kancelaria_tel' && v1) info.kancelariaTel.push(v1);
+          else if (sec === 'duszpasterz') info.duszpasterze.push({ imie: p || '', nazwisko: v1 || '', stanowisko: v2 || '', tel: v3 || '', email: v4 || '' });
+          else if (sec === 'link') links.push({ id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: p || '', url: v1 || '', desc: v2 || '' });
+        });
+        piSaveData(info);
+        if (links.length) setParafiaLinksSafe(links);
+      }
+      renderParafiaInfoBar();
+      alert('Zaimportowano dane parafii.');
+    } catch (err) {
+      alert('Błąd importu pliku: ' + err.message);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
 }
 
 function toggleParafiaInfoBar() {
@@ -7995,6 +8216,13 @@ function renderParafiaInfoBar() {
   if (data.kancelaria?.length || data.kancelariaTel?.length) {
     parts.push(`<div style="margin-top:8px"><strong>Kancelaria:</strong><br>${fmtSched(data.kancelaria)}${data.kancelariaTel?.length ? '<br>Tel.: ' + data.kancelariaTel.map(escapeParafiaHtml).join(', ') : ''}</div>`);
   }
+  if (data.duszpasterze?.length) {
+    parts.push(`<div style="margin-top:8px"><strong>Duszpasterze:</strong><br>${data.duszpasterze.map(d => {
+      const line = [d.imie, d.nazwisko].filter(Boolean).join(' ');
+      const details = [d.stanowisko, d.tel ? 'tel. ' + d.tel : '', d.email].filter(Boolean).join(' • ');
+      return `${escapeParafiaHtml(line)}${details ? ' (' + escapeParafiaHtml(details) + ')' : ''}`;
+    }).join('<br>')}</div>`);
+  }
   if (data.inne) parts.push(`<div style="margin-top:8px"><strong>Inne:</strong><br>${escapeParafiaHtml(data.inne).replace(/\n/g, '<br>')}</div>`);
 
   body.innerHTML = parts.join('');
@@ -8004,5 +8232,224 @@ renderParafiaInfoBar();
 
 </script>
 
+
+
+<script>
+// === Poprawka: trwałe powiadomienia "Mojej drogi" z linkiem do modlitwy ===
+function mdDismissNotify() {
+  const existing = document.getElementById('mdStickyNotify');
+  if (existing) existing.remove();
+}
+
+function mdFindPrayerInTab(prayerQuery) {
+  if (!prayerQuery) return null;
+  const needle = String(prayerQuery).trim().toLowerCase();
+  if (!needle) return null;
+
+  const fromData = (typeof PRAYERS !== 'undefined' && Array.isArray(PRAYERS))
+    ? PRAYERS.find(p => (p.t || '').toLowerCase().includes(needle))
+    : null;
+  if (fromData) return fromData.t;
+
+  const grid = document.getElementById('prayersGrid');
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll('.prayer-card'));
+    const match = cards.find(card => {
+      const h = card.querySelector('h3');
+      return h && h.textContent.toLowerCase().includes(needle);
+    });
+    if (match) return match.querySelector('h3').textContent.trim();
+  }
+  return null;
+}
+
+function mdOpenPrayersTab(prayerTitle) {
+  mdDismissNotify();
+  if (typeof showTab === 'function') showTab('katechizm');
+  if (typeof openKKKPage === 'function') openKKKPage('modlitwy');
+
+  setTimeout(() => {
+    const grid = document.getElementById('prayersGrid');
+    if (!grid || !prayerTitle) return;
+    const cards = Array.from(grid.querySelectorAll('.prayer-card'));
+    const target = cards.find(c => {
+      const h = c.querySelector('h3');
+      return h && h.textContent.trim().toLowerCase() === prayerTitle.toLowerCase();
+    });
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.style.outline = '2px solid var(--gold)';
+      setTimeout(() => { target.style.outline = ''; }, 2400);
+    }
+  }, 120);
+}
+
+function mdNotifyHabitStatus(opts) {
+  mdDismissNotify();
+
+  const status = opts.status || 'info';
+  const name = opts.habitName || 'Zadanie';
+  const matchedPrayer = status === 'missed' ? mdFindPrayerInTab(opts.prayerQuery) : null;
+
+  let message = '';
+  if (status === 'done') {
+    message = `✓ Wykonano: „${name}”.`;
+  } else if (status === 'missed') {
+    message = matchedPrayer
+      ? `Zadanie „${name}” nie zostało jeszcze wykonane. Możesz pomodlić się w zakładce Modlitwy.`
+      : `Zadanie „${name}” nie zostało jeszcze wykonane.`;
+  } else {
+    message = opts.message || name;
+  }
+
+  const toast = document.createElement('div');
+  toast.id = 'mdStickyNotify';
+  toast.className = 'md-toast md-toast--sticky';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+
+  const textEl = document.createElement('div');
+  textEl.style.flex = '1';
+  textEl.textContent = message;
+
+  const actionsEl = document.createElement('div');
+  actionsEl.className = 'md-toast-actions';
+
+  if (status === 'missed' && matchedPrayer) {
+    const linkBtn = document.createElement('button');
+    linkBtn.type = 'button';
+    linkBtn.className = 'md-toast-link';
+    linkBtn.textContent = `Modlitwa: ${matchedPrayer}`;
+    linkBtn.onclick = () => mdOpenPrayersTab(matchedPrayer);
+    actionsEl.appendChild(linkBtn);
+  }
+
+  if (typeof opts.onUndo === 'function') {
+    const undoBtn = document.createElement('button');
+    undoBtn.type = 'button';
+    undoBtn.textContent = 'Cofnij';
+    undoBtn.onclick = () => {
+      mdDismissNotify();
+      opts.onUndo();
+    };
+    actionsEl.appendChild(undoBtn);
+  }
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'md-toast-close';
+  closeBtn.setAttribute('aria-label', 'Zamknij powiadomienie');
+  closeBtn.textContent = '✕';
+  closeBtn.onclick = mdDismissNotify;
+  actionsEl.appendChild(closeBtn);
+
+  toast.appendChild(textEl);
+  toast.appendChild(actionsEl);
+  document.body.appendChild(toast);
+}
+</script>
+
+<script id="export-import-fix-v2-2-3">
+(function () {
+  function safeDownload(content, filename, mime) {
+    const isText = /^(text\/|application\/json|application\/xml|image\/svg)/.test(mime) || mime.includes('csv');
+    const bom = isText ? '\uFEFF' : '';
+    const blob = new Blob([bom, content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+  }
+
+  function csvEscape(v) {
+    const s = String(v == null ? '' : v);
+    return /[";\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  window.exportSummaryTXT = function () {
+    if (typeof curExam === 'undefined' || !curExam || typeof buildSummaryText !== 'function') return;
+    safeDownload(buildSummaryText(), 'lista-do-spowiedzi-' + curExam.id + '.txt', 'text/plain;charset=utf-8');
+  };
+
+  window.exportSummaryPDF = function () {
+    if (typeof curExam === 'undefined' || !curExam) return;
+    const summaryEl = document.getElementById('examSummaryContent');
+    const metaEl = document.getElementById('examSummaryMeta');
+    const summaryHtml = summaryEl ? summaryEl.innerHTML : '';
+    const metaHtml = metaEl ? metaEl.innerHTML : '';
+    const docHtml = `<!DOCTYPE html><html lang="pl"><head><meta charset="UTF-8"><title>Lista do spowiedzi</title>
+      <style>body{font-family:Arial,sans-serif;padding:24px;color:#241c18;max-width:720px;margin:0 auto}
+      h1{color:#8b1e2d;font-size:20px;margin-bottom:6px}
+      .meta{color:#6e5f57;font-size:13px;margin-bottom:16px}
+      .summary-item{border:1px solid #e6dac6;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:14px}
+      .pts{font-weight:bold;color:#a62639;margin-right:6px}
+      .act{margin-top:20px;padding:12px;border-left:4px solid #c9972e;background:#fbf7ef;font-size:13px}</style></head><body>
+      <h1>Rachunek sumienia — lista do spowiedzi</h1>
+      <div class="meta">${metaHtml}</div>
+      <div>${summaryHtml}</div>
+      <div class="act"><strong>Akt żalu:</strong> Boże, bądź miłościw mnie grzesznemu.</div>
+      <script>window.onload=function(){setTimeout(function(){window.print();},150);};<\/script></body></html>`;
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.open();
+      win.document.write(docHtml);
+      win.document.close();
+    } else {
+      safeDownload(docHtml, 'lista-do-spowiedzi-' + curExam.id + '.html', 'text/html;charset=utf-8');
+    }
+  };
+
+  window.exportParafiaAllJSON = function () {
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      info: typeof piLoadData === 'function' ? (piLoadData() || {}) : {},
+      links: typeof getParafiaLinksSafe === 'function' ? getParafiaLinksSafe() : []
+    };
+    safeDownload(JSON.stringify(payload, null, 2), 'parafia_dane.json', 'application/json;charset=utf-8');
+  };
+
+  window.exportParafiaAllCSV = function () {
+    const info = typeof piLoadData === 'function' ? (piLoadData() || {}) : {};
+    const links = typeof getParafiaLinksSafe === 'function' ? getParafiaLinksSafe() : [];
+    const rows = [['sekcja', 'pole_lub_nazwa', 'wartosc1', 'wartosc2', 'wartosc3', 'wartosc4', 'wartosc5']];
+    ['nazwa','adres','nip','regon','dyzur','email','konto','stronaUrl','ogloszeniaUrl','inne'].forEach(k => {
+      if (info[k]) rows.push(['info', k, info[k], '', '', '', '']);
+    });
+    (info.telefony || []).forEach(v => rows.push(['telefon', 'tel', v, '', '', '', '']));
+    (info.mszeNiedz || []).forEach(v => rows.push(['msza_niedz', 'godz', v, '', '', '', '']));
+    (info.mszePow || []).forEach(v => rows.push(['msza_pow', 'godz', v, '', '', '', '']));
+    (info.nabozenstwa || []).forEach(x => rows.push(['nabozenstwo', x.nazwa || '', x.dzien || '', x.godzina || '', x.cykl || '', '', '']));
+    (info.spowiedz || []).forEach(x => rows.push(['spowiedz', '', x.dzien || '', x.godzina || '', x.uwagi || '', '', '']));
+    (info.adoracja || []).forEach(x => rows.push(['adoracja', '', x.dzien || '', x.godzina || '', x.uwagi || '', '', '']));
+    (info.kancelaria || []).forEach(x => rows.push(['kancelaria', '', x.dzien || '', x.godzina || '', x.uwagi || '', '', '']));
+    (info.kancelariaTel || []).forEach(v => rows.push(['kancelaria_tel', 'tel', v, '', '', '', '']));
+    (info.duszpasterze || []).forEach(x => rows.push(['duszpasterz', x.rola || '', x.imie || '', x.telefon || '', '', '', '']));
+    links.forEach(x => rows.push(['link', x.title || '', x.url || '', x.category || '', '', '', '']));
+    const csv = rows.map(r => r.map(csvEscape).join(';')).join('\r\n');
+    safeDownload(csv, 'parafia_dane.csv', 'text/csv;charset=utf-8');
+  };
+
+  window.mdExportBackup = function () {
+    if (typeof mdState === 'undefined') return;
+    safeDownload(JSON.stringify(mdState, null, 2), 'moja-droga-backup.json', 'application/json;charset=utf-8');
+  };
+
+  function bindImportInput() {
+    const inp = document.getElementById('parafiaImportInput');
+    if (inp) inp.accept = '.json,.csv,application/json,text/csv';
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindImportInput);
+  } else {
+    bindImportInput();
+  }
+})();
+</script>
 
 </body></html>
