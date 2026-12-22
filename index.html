@@ -1323,6 +1323,39 @@
   padding: 5px 8px !important;
 }
 
+
+  /* === MOJE MENU (kolejność i widoczność belek na #kkk-hub-view) === */
+  .mm-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+  .mm-item.is-hidden {
+    opacity: 0.58;
+    background: #f5f0e6;
+  }
+  .mm-item-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 0;
+    flex: 1;
+  }
+  .mm-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
   /* SEC:theme_vars:END */
 </style>
 <!-- SEC:head_meta:END -->
@@ -1356,7 +1389,7 @@
         <div class="about-accordion-body" id="aboutSectionBody">
           <div class="about-meta-row">
             <span style="color:var(--muted)">Wersja</span>
-            <strong id="appVersionVal">v24</strong>
+            <strong id="appVersionVal">v25</strong>
           </div>
           <div class="about-meta-row">
             <span style="color:var(--muted)">Data aktualizacji</span>
@@ -1377,6 +1410,18 @@
           <div class="ql-list" id="qlPinnedList"></div>
           <button type="button" class="btn btn-secondary" style="min-height:40px;font-size:0.88rem" id="btnOpenQlPicker" onclick="openQuickLinksPicker()">+ Dodaj belkę</button>
         </div>
+
+        <div class="ql-section" id="myMenuSection">
+          <div class="ql-hdr">
+            <span class="ql-hdr-title">☰ Moje menu</span>
+            <button type="button" class="ql-btn-sm" style="width:auto;padding:0 9px;font-size:0.75rem" onclick="resetMyMenuOrder()">↺ Domyślne</button>
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px">
+            Ustaw kolejność (↑ / ↓) oraz widoczność (👁) belek na ekranie startowym.
+          </div>
+          <div class="ql-list" id="myMenuList"></div>
+        </div>
+
 
         <button type="button" class="btn btn-primary" onclick="downloadCurrentHtmlFile()">⬇ Pobierz plik HTML</button>
         <div id="downloadStatusMsg" style="margin-top:8px;font-size:0.8rem;color:var(--muted);text-align:center"></div>
@@ -3818,7 +3863,7 @@ Wierzę w Ducha Świętego, Pana i Ożywiciela, który od Ojca i Syna pochodzi. 
 
 <!-- Dolna nawigacja jak w aplikacji mobilnej -->
 <nav class="bottom-nav" id="bottomNav" style="grid-template-columns: 1fr;">
-  <button class="active" data-tab="katechizm" onclick="showTab('katechizm')"><span class="ico">📖</span><span class="lbl">KKK</span></button>
+  <button class="active" data-tab="katechizm" onclick="showTab('katechizm')"><span class="ico">🏠</span><span class="lbl">KKK</span></button>
 </nav>
 
 <script>
@@ -7566,12 +7611,12 @@ applyLiturgicalHeaderTheme();
 const QL_STORAGE_KEY = 'katechizm_quick_links_v1';
 const QL_MAX_ITEMS = 4;
 
-// Zakładki na stałe przypięte i zablokowane na starcie (Codzienność i KKK)
-const QL_LOCKED_IDS = ['kkk', 'codziennosc'];
+// Zakładki na stałe przypięte i zablokowane na starcie (KKK)
+const QL_LOCKED_IDS = ['kkk'];
 
 const QL_CATALOG = [
   { id: 'kkk',          icon: '📖', label: 'KKK',         title: 'Katechizm (KKK)',       sub: 'Zakładka stała (zablokowana na starcie)', locked: true },
-  { id: 'codziennosc',  icon: '🛡️', label: 'Codzienność', title: 'Codzienność',           sub: 'Zakładka stała (zablokowana na starcie)', locked: true },
+  { id: 'codziennosc',  icon: '🛡️', label: 'Codzienność', title: 'Codzienność',           sub: 'Scenki, wybory codzienne i Moja droga' },
   { id: 'parafia',      icon: '⛪', label: 'Parafia',     title: 'Moja Parafia',          sub: 'Linki i ogłoszenia parafialne' },
   { id: 'lit',          icon: '🗓️', label: 'Kalendarz',   title: 'Kalendarz liturgiczny', sub: 'Zakres 2025–2030' },
   { id: 'modlitwy',     icon: '🙏', label: 'Modlitwy',    title: 'Modlitwy',              sub: 'Teksty modlitw i przykazań' },
@@ -7650,6 +7695,9 @@ function openQuickLinkView(id) {
   } else if (id === 'drogi') {
     activatePanel('codziennosc');
     if (typeof mdBackToDrogi === 'function') mdBackToDrogi();
+  } else if (id === 'codziennosc') {
+    activatePanel('codziennosc');
+    if (typeof mdBackToDrogi === 'function') mdBackToDrogi();
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -7658,19 +7706,15 @@ function renderBottomNavWithQuickLinks() {
   const nav = document.getElementById('bottomNav');
   if (!nav) return;
   const links = getQuickLinks();
-  const totalCols = 2 + links.length;
+  const totalCols = 1 + links.length;
   nav.style.gridTemplateColumns = `repeat(${totalCols}, 1fr)`;
 
   const activeKkk = document.getElementById('tab-katechizm')?.classList.contains('active');
-  const activeCodz = document.getElementById('tab-codziennosc')?.classList.contains('active');
   const currentActiveQl = nav.querySelector('button.active')?.dataset?.ql || '';
 
   let html = `
     <button type="button" data-tab="katechizm" class="${!currentActiveQl && activeKkk ? 'active' : ''}" onclick="showTab('katechizm')">
       <span class="ico">📖</span><span class="lbl">KKK</span>
-    </button>
-    <button type="button" data-tab="codziennosc" class="${!currentActiveQl && activeCodz ? 'active' : ''}" onclick="showTab('codziennosc')">
-      <span class="ico">🛡️</span><span class="lbl">Codzienność</span>
     </button>
   `;
 
@@ -8639,6 +8683,131 @@ async function handleParafiaImportFile(event) {
 }
 
   // SEC:app_script_3:END
+
+// === MOJE MENU (localStorage + #kkk-hub-view) ===
+const MY_MENU_STORAGE_KEY = 'katechizm_my_menu_v1';
+
+function getHubTiles() {
+  const hub = document.getElementById('kkk-hub-view');
+  if (!hub) return [];
+  return Array.from(hub.children);
+}
+
+function getDefaultMyMenuConfig() {
+  const tiles = getHubTiles();
+  return tiles.map((el, idx) => {
+    if (!el.dataset.mmId) el.dataset.mmId = 'tile_' + idx;
+    const titleEl = el.querySelector('.stage-title, .md-tile-top span:first-child');
+    const label = titleEl ? titleEl.textContent.trim() : ('Belka ' + (idx + 1));
+    return { id: el.dataset.mmId, label, visible: true };
+  });
+}
+
+function loadMyMenuConfig() {
+  const defaults = getDefaultMyMenuConfig();
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(MY_MENU_STORAGE_KEY) || 'null');
+  } catch (e) {
+    saved = null;
+  }
+  if (!Array.isArray(saved) || !saved.length) return defaults;
+
+  const mapSaved = new Map(saved.map(item => [item.id, item]));
+  const merged = [];
+  saved.forEach(item => {
+    const def = defaults.find(d => d.id === item.id);
+    if (def) {
+      merged.push({
+        id: def.id,
+        label: def.label,
+        visible: typeof item.visible === 'boolean' ? item.visible : true
+      });
+    }
+  });
+  defaults.forEach(def => {
+    if (!merged.some(m => m.id === def.id)) merged.push(def);
+  });
+  return merged;
+}
+
+function saveMyMenuConfig(cfg) {
+  try {
+    localStorage.setItem(MY_MENU_STORAGE_KEY, JSON.stringify(cfg.map(x => ({ id: x.id, visible: x.visible }))));
+  } catch (e) {}
+}
+
+function applyMyMenuConfig() {
+  const hub = document.getElementById('kkk-hub-view');
+  if (!hub) return;
+  const cfg = loadMyMenuConfig();
+  const byId = new Map(Array.from(hub.children).map(el => [el.dataset.mmId, el]));
+  cfg.forEach(item => {
+    const el = byId.get(item.id);
+    if (!el) return;
+    hub.appendChild(el);
+    el.classList.toggle('hidden', !item.visible);
+  });
+}
+
+function renderMyMenuSettings() {
+  const listEl = document.getElementById('myMenuList');
+  if (!listEl) return;
+  const cfg = loadMyMenuConfig();
+  listEl.innerHTML = cfg.map((item, idx) => `
+    <div class="mm-item${item.visible ? '' : ' is-hidden'}">
+      <div class="mm-item-label">
+        <span>${item.label}</span>
+      </div>
+      <div class="mm-item-actions">
+        <button type="button" class="ql-btn-sm" title="Przesuń w górę" ${idx === 0 ? 'disabled' : ''} onclick="moveMyMenuItem(${idx}, -1)">↑</button>
+        <button type="button" class="ql-btn-sm" title="Przesuń w dół" ${idx === cfg.length - 1 ? 'disabled' : ''} onclick="moveMyMenuItem(${idx}, 1)">↓</button>
+        <button type="button" class="ql-btn-sm" title="${item.visible ? 'Ukryj belkę' : 'Pokaż belkę'}" onclick="toggleMyMenuVisibility(${idx})">${item.visible ? '👁' : '🙈'}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function moveMyMenuItem(index, delta) {
+  const cfg = loadMyMenuConfig();
+  const target = index + delta;
+  if (target < 0 || target >= cfg.length) return;
+  const tmp = cfg[index];
+  cfg[index] = cfg[target];
+  cfg[target] = tmp;
+  saveMyMenuConfig(cfg);
+  applyMyMenuConfig();
+  renderMyMenuSettings();
+}
+
+function toggleMyMenuVisibility(index) {
+  const cfg = loadMyMenuConfig();
+  if (!cfg[index]) return;
+  cfg[index].visible = !cfg[index].visible;
+  saveMyMenuConfig(cfg);
+  applyMyMenuConfig();
+  renderMyMenuSettings();
+}
+
+function resetMyMenuOrder() {
+  try { localStorage.removeItem(MY_MENU_STORAGE_KEY); } catch (e) {}
+  applyMyMenuConfig();
+  renderMyMenuSettings();
+}
+
+(function initMyMenuHook() {
+  getDefaultMyMenuConfig();
+  applyMyMenuConfig();
+  renderMyMenuSettings();
+  const prevOpen = window.openAppSettings;
+  if (typeof prevOpen === 'function') {
+    window.openAppSettings = function() {
+      prevOpen();
+      renderMyMenuSettings();
+    };
+  }
+})();
+
 </script>
 
 </body></html>
